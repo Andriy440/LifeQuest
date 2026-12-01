@@ -3,201 +3,464 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LifeQuest — завантажити</title>
-<meta name="description" content="LifeQuest — прокачуй своє життя. Завантаж для Android або встанови на iPhone.">
-<meta name="theme-color" content="#111312">
+<title>LifeQuest — прокачуй своє життя</title>
+<meta name="description" content="LifeQuest перетворює щоденні справи на квести: досвід, рівні, звання й шість світів. Для Android, iPhone і в браузері. Безкоштовно, без реклами, без інтернету.">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LifeQuest — прокачуй своє життя">
+<meta property="og:description" content="Щоденні справи як квести: досвід, рівні й шість світів. Android, iPhone і браузер.">
+<meta property="og:url" content="https://andriy440.github.io/LifeQuest/">
+<meta property="og:image" content="https://andriy440.github.io/LifeQuest/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-cosmic.webp">
 <style>
-  :root { --bg: #111312; --panel: #1b1f2e; --line: #2c3350; --text: #f4f6fc; --muted: #aab3cf; --blue: #4b66aa; --yellow: #ffd23f; --pink: #ff8fbf; --green: #91f5b6; }
+  :root {
+    --bg: #070a14; --ink: #f3f5fb; --soft: #d7ddef; --muted: #a3acc7; --line: rgba(255, 255, 255, .09); --line2: rgba(255, 255, 255, .16);
+    --panel: rgba(255, 255, 255, .035); --panel2: rgba(255, 255, 255, .06);
+    --gold: #ffd23f; --gold2: #ffb648; --blue: #8fb0ff; --pink: #ff8fbf; --green: #91f5b6; --cyan: #82dff8; --violet: #b28cff;
+    --radius: 28px; --gutter: max(20px, env(safe-area-inset-left));
+  }
   * { box-sizing: border-box; margin: 0; }
-  html, body { background: var(--bg); color: var(--text); font-family: 'Rubik', system-ui, sans-serif; }
-  body { min-height: 100vh; min-height: 100dvh; overflow-x: hidden; }
-  .glow { position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background: radial-gradient(600px 420px at 12% 8%, #3d548e66, transparent 70%), radial-gradient(520px 420px at 92% 18%, #6b3fa055, transparent 70%),
-      radial-gradient(700px 500px at 60% 110%, #c2306d33, transparent 70%); }
-  .bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  main { position: relative; z-index: 1; width: min(960px, 100%); margin: 0 auto;
-    padding: max(32px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
-  header { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
-  header img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 16px 40px #00000080; }
-  h1 { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(44px, 9vw, 76px); line-height: 1; letter-spacing: -1px; text-transform: uppercase; }
-  .tag { margin-top: 6px; font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--yellow); font-size: clamp(15px, 2.6vw, 20px); }
-  .lead { margin-top: 26px; font-size: clamp(18px, 2.6vw, 22px); line-height: 1.5; color: #dbe1f2; max-width: 680px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding: 0; list-style: none; }
-  .facts li { padding: 8px 16px; border-radius: 999px; background: #ffffff10; border: 1px solid #ffffff1f; font-size: 15px; color: #e7ebf7; }
-  .get { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 36px; }
-  .card { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 24px; background: var(--panel); border: 1px solid var(--line); }
-  .card.mine { border-color: var(--yellow); box-shadow: 0 0 0 2px #ffd23f33, 0 20px 50px #00000066; }
-  .card h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; }
-  .card h2 small { margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1d1430; background: var(--yellow); padding: 4px 10px; border-radius: 999px; display: none; }
-  .card.mine h2 small { display: inline-block; }
-  .card p { color: var(--muted); line-height: 1.45; font-size: 15px; }
-  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 18px; border-radius: 16px; text-decoration: none;
-    font-weight: 700; font-size: 17px; color: #0f1322; background: #dfe6ff; transition: transform .15s ease, filter .15s ease; }
-  .btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
-  .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-  .btn.android { background: var(--green); }
-  .btn.ios { background: #ffffff; }
-  .btn.lite { background: transparent; color: var(--text); border: 1px solid var(--line); min-height: 46px; font-size: 15px; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { background: var(--bg); color: var(--ink); font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  body { min-height: 100dvh; overflow-x: hidden; line-height: 1.5; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  ::selection { background: #ffd23f55; }
+  /* The sky: soft lights in the worlds' colours over a faint field of stars. */
+  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .sky::before { content: ""; position: absolute; inset: -20%;
+    background: radial-gradient(38% 30% at 18% 12%, #3d548e66, transparent 70%), radial-gradient(34% 28% at 86% 8%, #6b3fa055, transparent 70%),
+      radial-gradient(40% 32% at 70% 62%, #c2306d26, transparent 70%), radial-gradient(36% 30% at 12% 78%, #1f8f6224, transparent 70%);
+    animation: drift 28s ease-in-out infinite alternate; }
+  .sky::after { content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(1px 1px at 12% 18%, #fff8, transparent), radial-gradient(1px 1px at 78% 32%, #fff6, transparent),
+      radial-gradient(1.5px 1.5px at 42% 72%, #fff7, transparent), radial-gradient(1px 1px at 88% 82%, #fff5, transparent),
+      radial-gradient(1px 1px at 28% 48%, #fff5, transparent), radial-gradient(1.5px 1.5px at 62% 12%, #fff6, transparent),
+      radial-gradient(1px 1px at 8% 92%, #fff5, transparent), radial-gradient(1px 1px at 52% 38%, #fff4, transparent);
+    background-size: 680px 680px; }
+  @keyframes drift { to { transform: translate3d(3%, 2%, 0) scale(1.06); } }
+  .wrap { position: relative; z-index: 1; width: min(1180px, 100%); margin: 0 auto; padding-left: var(--gutter); padding-right: max(20px, env(safe-area-inset-right)); }
+  /* The tilted phones may lean past the screen's edge: cut there, never scroll sideways. */
+  main { overflow-x: hidden; overflow-x: clip; }
+
+  /* Top bar */
+  .bar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    background: rgba(7, 10, 20, .62); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+  .bar .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .5px; text-transform: uppercase; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 6px 18px #0008; }
+  .bar nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; color: var(--muted); }
+  .bar nav a { text-decoration: none; transition: color .2s; }
+  .bar nav a:hover { color: var(--ink); }
+  .bar .get-small { margin-left: 8px; }
+  @media (max-width: 760px) { .bar nav { display: none; } .bar .get-small { margin-left: auto; } }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 16px; border: 0;
+    text-decoration: none; font: 600 16px/1.1 'Rubik', system-ui, sans-serif; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn.primary { color: #1a1205; background: linear-gradient(135deg, var(--gold), var(--gold2)); box-shadow: 0 10px 30px #ffb64838, inset 0 1px 0 #fff6; }
+  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px #ffb64855, inset 0 1px 0 #fff6; }
+  .btn.ghost { color: var(--ink); background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line2); }
+  .btn.ghost:hover { background: rgba(255, 255, 255, .1); }
+  .btn.small { min-height: 40px; padding: 0 16px; border-radius: 12px; font-size: 14px; }
+  .btn:focus-visible, .bar a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .btn small { font-weight: 500; opacity: .75; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.02fr 1fr; gap: 40px; align-items: center; padding: 72px 0 40px; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px; background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line2);
+    font-size: 14px; color: var(--soft); text-decoration: none; transition: background-color .2s; }
+  .pill:hover { background: rgba(255, 255, 255, .1); }
+  .pill b { padding: 3px 9px; border-radius: 999px; background: var(--gold); color: #1a1205; font-size: 12px; letter-spacing: .5px; }
+  h1 { margin-top: 22px; font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -1px; line-height: .98; font-size: clamp(52px, 8.4vw, 108px); text-wrap: balance; }
+  h1 .glow { background: linear-gradient(100deg, var(--gold) 10%, var(--pink) 55%, var(--violet) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin-top: 22px; max-width: 560px; font-size: clamp(17px, 1.6vw, 20px); color: var(--soft); text-wrap: pretty; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+  .ticks li { display: flex; align-items: center; gap: 7px; }
+  .ticks svg { width: 16px; height: 16px; color: var(--green); }
+  .stage { position: relative; height: 640px; perspective: 1400px; }
+  .stage::before { content: ""; position: absolute; left: 50%; top: 52%; width: 82%; height: 74%; transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(closest-side, #5b7cff55, #b24b9a2e 60%, transparent); filter: blur(20px); }
+  .device { position: absolute; border-radius: 46px; padding: 10px; background: linear-gradient(160deg, #2a3150, #0c101c 60%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), inset 0 0 0 1px rgba(255, 255, 255, .06), 0 50px 90px -20px rgba(0, 0, 0, .7); }
+  .device img { border-radius: 37px; width: 100%; height: auto; }
+  .stage .d1 { width: 258px; left: 2%; top: 92px; transform: rotateY(18deg) rotate(-8deg); animation: float1 7s ease-in-out infinite; }
+  .stage .d2 { width: 300px; left: 50%; top: 12px; margin-left: -150px; z-index: 2; animation: float2 8s ease-in-out infinite; }
+  .stage .d3 { width: 258px; right: 2%; top: 108px; transform: rotateY(-18deg) rotate(8deg); animation: float3 7.5s ease-in-out infinite; }
+  @keyframes float1 { 50% { translate: 0 -12px; } }
+  @keyframes float2 { 50% { translate: 0 -16px; } }
+  @keyframes float3 { 50% { translate: 0 -10px; } }
+  .chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 14px; font: 600 14px 'Rubik', sans-serif;
+    background: rgba(13, 18, 34, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--line2), 0 12px 30px #0008; white-space: nowrap; }
+  .chip i { font-style: normal; font-family: 'Oswald', sans-serif; font-size: 16px; }
+  .chip.c1 { left: 0; top: 34px; } .chip.c1 i { color: var(--gold); }
+  .chip.c2 { right: 0; bottom: 96px; } .chip.c2 i { color: var(--pink); }
+  @media (max-width: 1240px) and (min-width: 981px) {
+    .stage { height: 580px; }
+    .stage .d1, .stage .d3 { width: 212px; top: 96px; }
+    .stage .d2 { width: 248px; margin-left: -124px; }
+  }
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; padding-top: 44px; text-align: center; }
+    .hero .lead { margin-left: auto; margin-right: auto; }
+    .cta, .ticks { justify-content: center; }
+    .stage { height: 520px; max-width: 560px; margin: 0 auto; width: 100%; }
+    .stage .d1, .stage .d3 { width: 200px; top: 96px; }
+    .stage .d2 { width: 236px; margin-left: -118px; }
+  }
+  @media (max-width: 520px) {
+    .stage { height: 440px; }
+    .stage .d1, .stage .d3 { width: 158px; top: 88px; }
+    .stage .d1 { left: -2%; } .stage .d3 { right: -2%; }
+    .stage .d2 { width: 200px; margin-left: -100px; }
+    .chip { font-size: 12px; padding: 7px 10px; } .chip.c1 { top: 8px; } .chip.c2 { bottom: 40px; }
+  }
+
+  /* Numbers */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 24px 0 0; border-radius: var(--radius); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .stats div { padding: 26px 24px; text-align: center; }
+  .stats div + div { box-shadow: -1px 0 0 var(--line); }
+  .stats b { display: block; font-family: 'Oswald', sans-serif; font-size: clamp(34px, 4vw, 48px); line-height: 1; background: linear-gradient(180deg, #fff, #c9d2f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stats span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 680px) { .stats { grid-template-columns: repeat(2, 1fr); } .stats div:nth-child(3) { box-shadow: 0 -1px 0 var(--line); } .stats div:nth-child(4) { box-shadow: -1px 0 0 var(--line), 0 -1px 0 var(--line); } }
+
+  /* Sections */
+  section.block { padding: 96px 0 0; }
+  .head { max-width: 720px; }
+  .head.center { margin: 0 auto; text-align: center; }
+  .kicker { font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; font-size: 14px; color: var(--gold); }
+  h2 { margin-top: 10px; font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -.5px; line-height: 1.02; font-size: clamp(36px, 5vw, 60px); text-wrap: balance; }
+  .head p { margin-top: 14px; color: var(--soft); font-size: 18px; text-wrap: pretty; }
+
+  /* Worlds */
+  .worlds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .world { position: relative; display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 18px; border-radius: var(--radius);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 16%, transparent), var(--panel) 55%); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease; }
+  .world:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 55%, transparent), 0 24px 50px -24px color-mix(in srgb, var(--tone) 70%, transparent); }
+  .world .mini { border-radius: 22px; padding: 5px; background: #0b0f1a; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+  .world .mini img { border-radius: 18px; }
+  .world h3 { font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: var(--tone); }
+  .world p { margin-top: 8px; color: var(--soft); font-size: 15px; }
+  @media (max-width: 980px) { .worlds { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) {
+    .worlds { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 10px; margin-right: calc(-1 * max(20px, env(safe-area-inset-right))); scrollbar-width: none; }
+    .worlds::-webkit-scrollbar { display: none; }
+    .world { flex: 0 0 84%; scroll-snap-align: start; grid-template-columns: 104px 1fr; }
+  }
+
+  /* 3.0.0 */
+  .new { display: grid; grid-template-columns: 1fr 1.08fr; gap: 28px; align-items: stretch; margin-top: 40px; }
+  .card { padding: 30px; border-radius: var(--radius); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+  .new .card + .card { margin-top: 18px; }
+  .card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 21px; }
+  .card p, .card li { color: var(--soft); font-size: 16px; }
+  .card p { margin-top: 10px; }
+  .ico { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 14px; background: color-mix(in srgb, var(--tone, var(--gold)) 16%, transparent); color: var(--tone, var(--gold)); }
+  .ico svg { width: 22px; height: 22px; }
+  .waves { display: flex; flex-direction: column; padding: 26px 26px 18px; border-radius: var(--radius); background: linear-gradient(160deg, #141a31, #0b0f1d); box-shadow: inset 0 0 0 1px var(--line); }
+  .waves h3 { margin-bottom: 6px; font-size: 17px; color: var(--soft); font-weight: 500; }
+  .waves h3 b { color: var(--ink); }
+  .wave { flex: 1 0 auto; display: grid; grid-template-columns: 118px 1fr 58px; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .wave:last-child { border-bottom: 0; }
+  .wave span { font-size: 14px; color: var(--soft); }
+  .wave svg { width: 100%; height: 38px; }
+  .wave em { font-style: normal; font-size: 12px; color: var(--muted); text-align: right; }
+  .waves .note { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 900px) { .new { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .wave { grid-template-columns: 92px 1fr; } .wave em { display: none; } }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .feature { padding: 26px; border-radius: 24px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+  .feature h3 { margin-top: 16px; font-size: 19px; }
+  .feature p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+  @media (max-width: 900px) { .features { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) {
+    .features { grid-template-columns: 1fr; gap: 12px; }
+    .feature { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; padding: 20px; }
+    .feature .ico { grid-row: span 2; }
+    .feature h3 { margin-top: 0; align-self: end; font-size: 18px; }
+    .feature p { margin-top: 4px; }
+  }
+
+  /* More screens */
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+  .shot { text-align: center; }
+  .shot .device { position: relative; width: min(260px, 100%); margin: 0 auto; }
+  .shot h3 { margin-top: 22px; font-size: 20px; }
+  .shot p { margin: 6px auto 0; max-width: 300px; color: var(--muted); font-size: 15px; }
+  @media (max-width: 860px) {
+    .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; padding-bottom: 10px; margin-right: calc(-1 * max(20px, env(safe-area-inset-right))); scrollbar-width: none; }
+    .shots::-webkit-scrollbar { display: none; }
+    .shot { flex: 0 0 72%; scroll-snap-align: center; }
+  }
+
+  /* Download */
+  .get { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; align-items: start; }
+  .get .card { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .get .card.mine { box-shadow: inset 0 0 0 1.5px var(--gold), 0 30px 70px -30px #ffd23f66; background: linear-gradient(170deg, #ffd23f12, var(--panel) 40%); }
+  .get h3 .tag { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: var(--gold); color: #1a1205; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; display: none; }
+  .get .card.mine h3 .tag { display: inline-block; }
+  .get .btn { width: 100%; }
   .meta { font-size: 13px; color: var(--muted); text-align: center; }
-  ol { margin: 0; padding-left: 20px; color: #dbe1f2; line-height: 1.55; font-size: 15px; }
-  footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
-  footer a { color: var(--muted); }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  .steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  .steps li { font-size: 15px; color: var(--soft); }
+  .qr { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 20px; background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line); }
+  .qr-code { position: relative; flex: none; width: 116px; height: 116px; }
+  .qr-code svg { width: 116px; height: 116px; display: block; }
+  .qr-code img { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 7px; }
+  .qr p { font-size: 14px; color: var(--soft); margin: 0; }
+  @media (max-width: 980px) { .get { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-left: auto; margin-right: auto; } }
+  @media (max-width: 400px) { .card { padding: 22px; } .qr { flex-direction: column; text-align: center; } }
+
+  /* Questions */
+  .faq { max-width: 820px; margin: 40px auto 0; display: grid; gap: 12px; }
+  .faq details { border-radius: 20px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+  .faq summary { list-style: none; cursor: pointer; padding: 20px 24px; font-weight: 600; font-size: 17px; display: flex; align-items: center; gap: 14px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; margin-left: auto; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(225deg); }
+  .faq p { padding: 0 24px 20px; color: var(--soft); }
+
+  /* Footer */
+  footer { margin-top: 110px; padding: 36px 0 calc(36px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 14px; }
+  footer .brand { font-size: 18px; color: var(--ink); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer nav a { text-decoration: none; } footer nav a:hover { color: var(--ink); }
+
+  /* Things come into view as you scroll. */
+  .rise { opacity: 0; translate: 0 26px; transition: opacity .8s ease var(--delay, 0s), translate .8s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s); }
+  .rise.in { opacity: 1; translate: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .sky::before, .stage .device { animation: none; }
+    .rise { opacity: 1; translate: none; transition: none; }
+    .btn, .world { transition: none; }
+  }
 </style>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
-<canvas class="bg" id="bg" aria-hidden="true"></canvas>
-<main>
-  <header>
-    <img src="icon-192.png" alt="" width="84" height="84">
-    <div>
-      <h1>LifeQuest</h1>
-      <p class="tag">Прокачуй своє життя</p>
+<div class="sky" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18.2" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 19h19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-quest" viewBox="0 0 24 24"><path d="M5 4h14v16H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8 9 1.6 1.6L12.5 7.7M8 15l1.6 1.6 2.9-2.9M14.5 9.5h2M14.5 15.5h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rank" viewBox="0 0 24 24"><path d="M12 3.5 14.4 8l5 .8-3.6 3.5.9 5L12 15l-4.7 2.3.9-5L4.6 8.8l5-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-widget" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13" width="17" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5.5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="17.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="15.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-scene" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 16 5-5 4 4 2.5-2.5L20.5 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="8.5" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 8.5-2.2 5-4.8 2 2.2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-update" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3c2.6 2.6 3.8 5.6 3.8 9S14.6 18.4 12 21C9.4 18.4 8.2 15.4 8.2 12S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4c-7 0-13 5-13 12v4M7 16l6-6M11 4.5c-4 1.4-6.5 5-6.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.5 12h4l2.5-6 4 12 2.5-6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon-192.png" alt="" width="34" height="34">LifeQuest</a>
+    <nav aria-label="Розділи"><a href="#worlds">Світи</a><a href="#new">Нове в 3.0.0</a><a href="#features">Можливості</a><a href="#download">Завантажити</a></nav>
+    <a class="btn primary small get-small" href="#download">Завантажити</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <a class="pill" href="#new"><b>3.0.0</b> Нагороди, які чути й відчувати →</a>
+        <h1>Твоє життя&nbsp;— це <span class="glow">гра</span></h1>
+        <p class="lead">LifeQuest перетворює щоденні справи на квести. Виконуй, отримуй досвід, підвищуй рівень і прокачуй шість характеристик — у світі, який обереш сам.</p>
+        <div class="cta">
+          <a class="btn primary" id="hero-get" href="#download"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="hero-get-text">Завантажити безкоштовно</span></a>
+          <a class="btn ghost" id="hero-web" href="./app/"><svg aria-hidden="true"><use href="#i-laptop"/></svg>Відкрити в браузері</a>
+        </div>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Безкоштовно й без реклами</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Працює без інтернету</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Android · iPhone · комп’ютер</li>
+        </ul>
+      </div>
+      <div class="stage" aria-label="LifeQuest у трьох світах: Кіберпанк, Космос і Аніме">
+        <div class="device d1"><img src="img/hero-cyber.webp" width="560" height="1212" alt="LifeQuest у світі Кіберпанк: командний рядок створює квест"></div>
+        <div class="device d2"><img src="img/hero-cosmic.webp" width="640" height="1385" alt="LifeQuest у світі Космос: каталог місій" fetchpriority="high"></div>
+        <div class="device d3"><img src="img/hero-anime.webp" width="560" height="1212" alt="LifeQuest у світі Аніме: арка квестів"></div>
+        <div class="chip c1"><i>+50 XP</i> Квест виконано</div>
+        <div class="chip c2"><i>Рівень 7</i> Нове звання!</div>
+      </div>
+    </section>
+
+    <div class="stats rise">
+      <div><b>6</b><span>світів зі своїм стилем</span></div>
+      <div><b>7</b><span>музичних станцій</span></div>
+      <div><b>3</b><span>віджети для Android</span></div>
+      <div><b>3</b><span>мови інтерфейсу</span></div>
     </div>
-  </header>
-  <p class="lead">Перетвори щоденні справи на квести: виконуй завдання, отримуй досвід, підвищуй рівень і обирай свій світ.</p>
-  <ul class="facts">
-    <li>Квести й підзавдання</li><li>Досвід і рівні</li><li>Шість світів</li><li>Музика й живі фони</li><li>Без інтернету</li>
-  </ul>
 
-  <section class="get" aria-label="Завантаження">
-    <article class="card" id="card-android">
-      <h2>🤖 Android <small>Твій телефон</small></h2>
-      <a class="btn android" id="apk" href="https://github.com/Andriy440/LifeQuest/releases/latest">Завантажити APK</a>
-      <p class="meta" id="apk-meta">Android 8.0 або новіше</p>
-      <a class="btn lite" id="apk-lite" href="https://github.com/Andriy440/LifeQuest/releases/latest">LifeQuest Lite — для слабших телефонів</a>
-      <ol>
-        <li>Відкрий завантажений файл.</li>
-        <li>Дозволь встановлення з цього джерела, якщо телефон запитає.</li>
-      </ol>
-    </article>
-    <article class="card" id="card-ios">
-      <h2>🍏 iPhone та iPad <small>Твій телефон</small></h2>
-      <a class="btn ios" id="ios" href="./app/">Відкрити LifeQuest</a>
-      <p class="meta">Без App Store · iOS 16.4 або новіше</p>
-      <ol>
-        <li>Відкрий цю сторінку в <b>Safari</b> і натисни «Відкрити LifeQuest».</li>
-        <li>Натисни <b>«Поділитися»</b> ⬆︎ внизу екрана.</li>
-        <li>Обери <b>«На початковий екран»</b> → «Додати».</li>
-      </ol>
-      <p>LifeQuest з'явиться на екрані з іконкою й працюватиме без інтернету.</p>
-    </article>
-  </section>
+    <section class="block" id="worlds">
+      <div class="head rise">
+        <p class="kicker">Шість світів</p>
+        <h2>Обери свій світ</h2>
+        <p>Не просто кольори: у кожного світу свої шрифти, слова, фони, музика й власні інструменти.</p>
+      </div>
+      <div class="worlds">
+        <article class="world rise" style="--tone:#8fb0ff"><div class="mini"><img src="img/world-classic.webp" width="460" height="995" alt="Класика" loading="lazy"></div><div><h3>Класика</h3><p>Чисто й зосереджено. Збери свій стиль: шрифти, кути, картки й дев’ять власних кольорів.</p></div></article>
+        <article class="world rise" style="--tone:#91f5b6"><div class="mini"><img src="img/world-cyber.webp" width="460" height="995" alt="Кіберпанк" loading="lazy"></div><div><h3>Кіберпанк</h3><p>Квест одним рядком, як команда в терміналі, нічне місто й пульс системи.</p></div></article>
+        <article class="world rise" style="--tone:#e0a56b"><div class="mini"><img src="img/world-medieval.webp" width="460" height="995" alt="Середньовіччя" loading="lazy"></div><div><h3>Середньовіччя</h3><p>Книга доручень, стяг походу й герби — від Дубового щита до Корони героя.</p></div></article>
+        <article class="world rise" style="--tone:#cfe8a9"><div class="mini"><img src="img/world-forest.webp" width="460" height="995" alt="Давній ліс" loading="lazy"></div><div><h3>Давній ліс</h3><p>Живе за календарем: весна, осінь, зима. Дерево розвитку росте разом із тобою.</p></div></article>
+        <article class="world rise" style="--tone:#82dff8"><div class="mini"><img src="img/world-cosmic.webp" width="460" height="995" alt="Космос" loading="lazy"></div><div><h3>Космос</h3><p>Квести — це місії. Радар, режим польоту й маніфест експедиції.</p></div></article>
+        <article class="world rise" style="--tone:#ff8fbf"><div class="mini"><img src="img/world-anime.webp" width="460" height="995" alt="Аніме" loading="lazy"></div><div><h3>Аніме</h3><p>Кожен день — нова серія: головна арка, комбо й манга дня з твоїх перемог.</p></div></article>
+      </div>
+    </section>
 
-  <footer>
-    <span id="version">Команда Error404 · ВР-12</span>
-    <a href="https://github.com/Andriy440/LifeQuest">Код і всі версії на GitHub</a>
-  </footer>
+    <section class="block" id="new">
+      <div class="head rise">
+        <p class="kicker">Нове в 3.0.0</p>
+        <h2>Нагороди, які чути й відчувати</h2>
+        <p>Кожна прокачка тепер має свою мелодію й свою фігуру вібрації. Що більший крок — то яскравіше.</p>
+      </div>
+      <div class="new">
+        <div>
+          <article class="card rise" style="--tone:#ffd23f">
+            <h3><span class="ico"><svg aria-hidden="true"><use href="#i-pulse"/></svg></span>Вібровідгук</h3>
+            <p>Своя фігура для кожної події: «поп» за легкий квест і «тук-тук-БУМ» за складний, сходинки вгору за новий рівень, дріб за звання, ранг від D до S — що вищий, то епічніший. На Android — на повну силу, з наростанням і згасанням.</p>
+          </article>
+          <article class="card rise" style="--tone:#ff8fbf">
+            <h3><span class="ico"><svg aria-hidden="true"><use href="#i-sound"/></svg></span>Звуки нагород</h3>
+            <p>Мелодія за квест, новий рівень, звання й рубежі. Кожен світ грає її своїм голосом: синтезатор із луною в Кіберпанку, лютня й арфа в Середньовіччі, дзвіночки в Аніме.</p>
+          </article>
+          <article class="card rise" style="--tone:#91f5b6">
+            <h3><span class="ico"><svg aria-hidden="true"><use href="#i-feather"/></svg></span>Без шаблону</h3>
+            <p>Нагороди щоразу відчуваються трохи інакше — як у живого виконавця, а не запис. Вмикається в «Налаштування → Сповіщення й відгук».</p>
+          </article>
+        </div>
+        <div class="waves rise">
+          <h3><b>Новий рівень</b> у кожному світі — сила вібрації в часі</h3>
+          <div class="wave"><span>Класика</span><svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" fill="#8fb0ff"><rect x="0.0" y="33.6" width="24.7" height="30.4" rx="1.5"/><rect x="64.5" y="17.1" width="24.7" height="46.9" rx="1.5"/><rect x="125.5" y="3.5" width="22.8" height="60.5" rx="1.5"/><rect x="210.0" y="20.8" width="9.2" height="43.2" rx="1.5"/><rect x="220.0" y="18.1" width="9.2" height="45.9" rx="1.5"/><rect x="230.0" y="16.8" width="10.1" height="47.2" rx="1.5"/><rect x="240.9" y="12.3" width="9.2" height="51.7" rx="1.5"/><rect x="250.9" y="8.0" width="9.2" height="56.0" rx="1.5"/><rect x="260.9" y="5.5" width="10.1" height="58.5" rx="1.5"/><rect x="271.8" y="0.0" width="10.1" height="64.0" rx="1.5"/><rect x="282.7" y="0.0" width="151.9" height="64.0" rx="1.5"/><rect x="435.5" y="19.1" width="11.0" height="44.9" rx="1.5"/><rect x="447.3" y="24.1" width="10.1" height="39.9" rx="1.5"/><rect x="458.2" y="31.1" width="10.1" height="32.9" rx="1.5"/><rect x="469.1" y="30.6" width="11.0" height="33.4" rx="1.5"/><rect x="480.9" y="38.9" width="10.1" height="25.1" rx="1.5"/><rect x="491.8" y="42.2" width="11.0" height="21.8" rx="1.5"/><rect x="503.6" y="45.2" width="10.1" height="18.8" rx="1.5"/><rect x="514.5" y="51.5" width="11.0" height="12.5" rx="1.5"/><rect x="526.4" y="52.5" width="11.0" height="11.5" rx="1.5"/></svg><em>592 мс</em></div>
+          <div class="wave"><span>Кіберпанк</span><svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" fill="#91f5b6"><rect x="0.0" y="0.0" width="6.5" height="64.0" rx="1.5"/><rect x="27.3" y="10.8" width="4.7" height="53.2" rx="1.5"/><rect x="55.5" y="0.3" width="7.4" height="63.7" rx="1.5"/><rect x="100.0" y="34.4" width="8.3" height="29.6" rx="1.5"/><rect x="109.1" y="52.5" width="8.3" height="11.5" rx="1.5"/><rect x="118.2" y="35.4" width="7.4" height="28.6" rx="1.5"/><rect x="162.7" y="19.3" width="7.4" height="44.7" rx="1.5"/><rect x="170.9" y="49.9" width="7.4" height="14.1" rx="1.5"/><rect x="179.1" y="18.3" width="7.4" height="45.7" rx="1.5"/><rect x="221.8" y="2.3" width="8.3" height="61.7" rx="1.5"/><rect x="230.9" y="43.9" width="8.3" height="20.1" rx="1.5"/><rect x="240.0" y="5.0" width="8.3" height="59.0" rx="1.5"/><rect x="307.3" y="20.8" width="19.2" height="43.2" rx="1.5"/><rect x="327.3" y="12.0" width="16.5" height="52.0" rx="1.5"/><rect x="344.5" y="6.3" width="17.4" height="57.7" rx="1.5"/><rect x="362.7" y="0.0" width="17.4" height="64.0" rx="1.5"/><rect x="380.9" y="0.0" width="7.4" height="64.0" rx="1.5"/><rect x="389.1" y="42.2" width="9.2" height="21.8" rx="1.5"/><rect x="399.1" y="2.0" width="7.4" height="62.0" rx="1.5"/><rect x="407.3" y="41.7" width="9.2" height="22.3" rx="1.5"/><rect x="417.3" y="1.3" width="8.3" height="62.7" rx="1.5"/><rect x="426.4" y="40.4" width="8.3" height="23.6" rx="1.5"/><rect x="435.5" y="0.0" width="7.4" height="64.0" rx="1.5"/><rect x="443.6" y="41.9" width="7.4" height="22.1" rx="1.5"/><rect x="451.8" y="0.0" width="8.3" height="64.0" rx="1.5"/><rect x="460.9" y="41.7" width="8.3" height="22.3" rx="1.5"/><rect x="470.0" y="2.3" width="8.3" height="61.7" rx="1.5"/><rect x="479.1" y="41.9" width="8.3" height="22.1" rx="1.5"/><rect x="488.2" y="1.0" width="8.3" height="63.0" rx="1.5"/><rect x="497.3" y="42.4" width="8.3" height="21.6" rx="1.5"/><rect x="506.4" y="1.8" width="9.2" height="62.2" rx="1.5"/><rect x="516.4" y="40.9" width="7.4" height="23.1" rx="1.5"/><rect x="524.5" y="1.8" width="8.3" height="62.2" rx="1.5"/><rect x="569.1" y="26.6" width="8.3" height="37.4" rx="1.5"/><rect x="607.3" y="41.9" width="6.5" height="22.1" rx="1.5"/></svg><em>676 мс</em></div>
+          <div class="wave"><span>Середньовіччя</span><svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" fill="#e0a56b"><rect x="0.0" y="26.1" width="26.5" height="37.9" rx="1.5"/><rect x="110.9" y="32.1" width="24.7" height="31.9" rx="1.5"/><rect x="136.4" y="46.9" width="11.0" height="17.1" rx="1.5"/><rect x="148.2" y="49.4" width="11.0" height="14.6" rx="1.5"/><rect x="160.0" y="55.0" width="11.0" height="9.0" rx="1.5"/><rect x="211.8" y="18.1" width="24.7" height="45.9" rx="1.5"/><rect x="237.3" y="37.1" width="11.9" height="26.9" rx="1.5"/><rect x="250.0" y="43.9" width="11.0" height="20.1" rx="1.5"/><rect x="261.8" y="50.9" width="11.0" height="13.1" rx="1.5"/><rect x="310.0" y="3.3" width="22.8" height="60.7" rx="1.5"/><rect x="333.6" y="26.4" width="11.0" height="37.6" rx="1.5"/><rect x="345.5" y="34.4" width="11.9" height="29.6" rx="1.5"/><rect x="358.2" y="46.9" width="11.9" height="17.1" rx="1.5"/><rect x="430.9" y="25.1" width="12.8" height="38.9" rx="1.5"/><rect x="466.4" y="1.8" width="12.8" height="62.2" rx="1.5"/><rect x="500.9" y="0.0" width="70.1" height="64.0" rx="1.5"/><rect x="571.8" y="15.1" width="13.7" height="48.9" rx="1.5"/><rect x="586.4" y="19.1" width="12.8" height="44.9" rx="1.5"/><rect x="600.0" y="25.3" width="14.7" height="38.7" rx="1.5"/><rect x="615.5" y="30.9" width="12.8" height="33.1" rx="1.5"/><rect x="629.1" y="32.9" width="14.7" height="31.1" rx="1.5"/><rect x="644.5" y="37.9" width="13.7" height="26.1" rx="1.5"/><rect x="659.1" y="39.7" width="13.7" height="24.3" rx="1.5"/><rect x="673.6" y="44.2" width="12.8" height="19.8" rx="1.5"/><rect x="687.3" y="27.4" width="11.9" height="36.6" rx="1.5"/><rect x="700.0" y="27.9" width="12.8" height="36.1" rx="1.5"/><rect x="713.6" y="33.9" width="12.8" height="30.1" rx="1.5"/><rect x="727.3" y="39.2" width="12.8" height="24.8" rx="1.5"/><rect x="740.9" y="40.7" width="13.7" height="23.3" rx="1.5"/><rect x="755.5" y="44.4" width="13.7" height="19.6" rx="1.5"/><rect x="770.0" y="47.4" width="12.8" height="16.6" rx="1.5"/><rect x="783.6" y="51.7" width="13.7" height="12.3" rx="1.5"/><rect x="798.2" y="52.5" width="11.9" height="11.5" rx="1.5"/><rect x="810.9" y="58.2" width="12.8" height="5.8" rx="1.5"/></svg><em>907 мс</em></div>
+          <div class="wave"><span>Давній ліс</span><svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" fill="#cfe8a9"><rect x="0.0" y="37.1" width="9.2" height="26.9" rx="1.5"/><rect x="56.4" y="38.7" width="11.0" height="25.3" rx="1.5"/><rect x="92.7" y="39.9" width="9.2" height="24.1" rx="1.5"/><rect x="143.6" y="42.4" width="3.7" height="21.6" rx="1.5"/><rect x="148.2" y="33.4" width="3.7" height="30.6" rx="1.5"/><rect x="152.7" y="41.9" width="7.4" height="22.1" rx="1.5"/><rect x="160.9" y="47.4" width="7.4" height="16.6" rx="1.5"/><rect x="209.1" y="31.9" width="3.7" height="32.1" rx="1.5"/><rect x="213.6" y="21.1" width="3.7" height="42.9" rx="1.5"/><rect x="218.2" y="27.6" width="7.4" height="36.4" rx="1.5"/><rect x="226.4" y="43.2" width="6.5" height="20.8" rx="1.5"/><rect x="270.9" y="21.6" width="3.7" height="42.4" rx="1.5"/><rect x="275.5" y="2.0" width="4.7" height="62.0" rx="1.5"/><rect x="280.9" y="17.1" width="6.5" height="46.9" rx="1.5"/><rect x="288.2" y="34.4" width="7.4" height="29.6" rx="1.5"/><rect x="351.8" y="35.4" width="11.9" height="28.6" rx="1.5"/><rect x="364.5" y="30.6" width="11.9" height="33.4" rx="1.5"/><rect x="377.3" y="22.6" width="11.9" height="41.4" rx="1.5"/><rect x="390.0" y="17.1" width="11.0" height="46.9" rx="1.5"/><rect x="401.8" y="12.0" width="11.0" height="52.0" rx="1.5"/><rect x="413.6" y="3.5" width="11.9" height="60.5" rx="1.5"/><rect x="426.4" y="0.3" width="11.9" height="63.7" rx="1.5"/><rect x="439.1" y="34.4" width="9.2" height="29.6" rx="1.5"/><rect x="449.1" y="26.1" width="10.1" height="37.9" rx="1.5"/><rect x="460.0" y="20.1" width="10.1" height="43.9" rx="1.5"/><rect x="470.9" y="13.6" width="9.2" height="50.4" rx="1.5"/><rect x="480.9" y="8.0" width="10.1" height="56.0" rx="1.5"/><rect x="491.8" y="0.0" width="9.2" height="64.0" rx="1.5"/><rect x="501.8" y="5.5" width="10.1" height="58.5" rx="1.5"/><rect x="512.7" y="7.8" width="9.2" height="56.2" rx="1.5"/><rect x="522.7" y="8.8" width="10.1" height="55.2" rx="1.5"/><rect x="533.6" y="14.6" width="10.1" height="49.4" rx="1.5"/><rect x="544.5" y="17.3" width="10.1" height="46.7" rx="1.5"/><rect x="555.5" y="22.3" width="9.2" height="41.7" rx="1.5"/><rect x="565.5" y="27.4" width="9.2" height="36.6" rx="1.5"/><rect x="575.5" y="29.4" width="10.1" height="34.6" rx="1.5"/><rect x="586.4" y="33.9" width="9.2" height="30.1" rx="1.5"/><rect x="596.4" y="29.9" width="11.9" height="34.1" rx="1.5"/><rect x="609.1" y="33.4" width="12.8" height="30.6" rx="1.5"/><rect x="622.7" y="35.4" width="11.9" height="28.6" rx="1.5"/><rect x="635.5" y="36.1" width="13.7" height="27.9" rx="1.5"/><rect x="650.0" y="39.9" width="14.7" height="24.1" rx="1.5"/><rect x="665.5" y="42.4" width="13.7" height="21.6" rx="1.5"/><rect x="680.0" y="47.2" width="12.8" height="16.8" rx="1.5"/><rect x="693.6" y="46.7" width="13.7" height="17.3" rx="1.5"/><rect x="708.2" y="48.7" width="14.7" height="15.3" rx="1.5"/><rect x="723.6" y="54.0" width="11.9" height="10.0" rx="1.5"/><rect x="736.4" y="52.0" width="13.7" height="12.0" rx="1.5"/><rect x="750.9" y="54.5" width="12.8" height="9.5" rx="1.5"/><rect x="764.5" y="57.7" width="12.8" height="6.3" rx="1.5"/></svg><em>856 мс</em></div>
+          <div class="wave"><span>Космос</span><svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" fill="#82dff8"><rect x="0.0" y="33.6" width="11.9" height="30.4" rx="1.5"/><rect x="12.7" y="45.4" width="11.9" height="18.6" rx="1.5"/><rect x="25.5" y="33.6" width="12.8" height="30.4" rx="1.5"/><rect x="39.1" y="45.7" width="11.0" height="18.3" rx="1.5"/><rect x="50.9" y="34.1" width="11.9" height="29.9" rx="1.5"/><rect x="63.6" y="14.6" width="11.9" height="49.4" rx="1.5"/><rect x="76.4" y="34.6" width="11.9" height="29.4" rx="1.5"/><rect x="89.1" y="18.1" width="11.9" height="45.9" rx="1.5"/><rect x="101.8" y="36.4" width="11.0" height="27.6" rx="1.5"/><rect x="113.6" y="16.8" width="11.9" height="47.2" rx="1.5"/><rect x="126.4" y="35.6" width="11.9" height="28.4" rx="1.5"/><rect x="139.1" y="42.4" width="11.9" height="21.6" rx="1.5"/><rect x="189.1" y="17.3" width="12.8" height="46.7" rx="1.5"/><rect x="202.7" y="33.4" width="12.8" height="30.6" rx="1.5"/><rect x="252.7" y="6.0" width="11.0" height="58.0" rx="1.5"/><rect x="264.5" y="19.3" width="12.8" height="44.7" rx="1.5"/><rect x="335.5" y="23.8" width="8.3" height="40.2" rx="1.5"/><rect x="344.5" y="30.4" width="8.3" height="33.6" rx="1.5"/><rect x="353.6" y="18.3" width="9.2" height="45.7" rx="1.5"/><rect x="363.6" y="24.3" width="9.2" height="39.7" rx="1.5"/><rect x="373.6" y="12.3" width="8.3" height="51.7" rx="1.5"/><rect x="382.7" y="19.3" width="7.4" height="44.7" rx="1.5"/><rect x="390.9" y="3.3" width="8.3" height="60.7" rx="1.5"/><rect x="400.0" y="16.1" width="8.3" height="47.9" rx="1.5"/><rect x="409.1" y="2.0" width="17.4" height="62.0" rx="1.5"/><rect x="427.3" y="21.6" width="16.5" height="42.4" rx="1.5"/><rect x="444.5" y="0.0" width="16.5" height="64.0" rx="1.5"/><rect x="461.8" y="19.6" width="17.4" height="44.4" rx="1.5"/><rect x="480.0" y="0.8" width="16.5" height="63.2" rx="1.5"/><rect x="497.3" y="18.1" width="15.6" height="45.9" rx="1.5"/><rect x="513.6" y="0.0" width="16.5" height="64.0" rx="1.5"/><rect x="530.9" y="18.8" width="15.6" height="45.2" rx="1.5"/><rect x="547.3" y="0.0" width="15.6" height="64.0" rx="1.5"/><rect x="563.6" y="23.6" width="15.6" height="40.4" rx="1.5"/><rect x="580.0" y="23.8" width="16.5" height="40.2" rx="1.5"/><rect x="597.3" y="28.1" width="14.7" height="35.9" rx="1.5"/><rect x="612.7" y="28.1" width="15.6" height="35.9" rx="1.5"/><rect x="629.1" y="32.6" width="17.4" height="31.4" rx="1.5"/><rect x="647.3" y="33.9" width="15.6" height="30.1" rx="1.5"/><rect x="663.6" y="39.2" width="16.5" height="24.8" rx="1.5"/><rect x="680.9" y="41.7" width="15.6" height="22.3" rx="1.5"/><rect x="697.3" y="42.7" width="14.7" height="21.3" rx="1.5"/><rect x="712.7" y="47.9" width="15.6" height="16.1" rx="1.5"/><rect x="729.1" y="52.5" width="14.7" height="11.5" rx="1.5"/><rect x="744.5" y="53.0" width="16.5" height="11.0" rx="1.5"/><rect x="761.8" y="58.2" width="16.5" height="5.8" rx="1.5"/><rect x="779.1" y="58.5" width="16.5" height="5.5" rx="1.5"/></svg><em>876 мс</em></div>
+          <div class="wave"><span>Аніме</span><svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" fill="#ff8fbf"><rect x="0.0" y="31.1" width="7.4" height="32.9" rx="1.5"/><rect x="28.2" y="23.8" width="7.4" height="40.2" rx="1.5"/><rect x="56.4" y="19.6" width="6.5" height="44.4" rx="1.5"/><rect x="83.6" y="13.8" width="7.4" height="50.2" rx="1.5"/><rect x="112.7" y="33.1" width="12.8" height="30.9" rx="1.5"/><rect x="152.7" y="42.9" width="7.4" height="21.1" rx="1.5"/><rect x="197.3" y="19.3" width="12.8" height="44.7" rx="1.5"/><rect x="236.4" y="29.6" width="7.4" height="34.4" rx="1.5"/><rect x="280.0" y="2.0" width="12.8" height="62.0" rx="1.5"/><rect x="320.0" y="19.8" width="8.3" height="44.2" rx="1.5"/><rect x="389.1" y="25.1" width="11.0" height="38.9" rx="1.5"/><rect x="426.4" y="1.8" width="11.9" height="62.2" rx="1.5"/><rect x="463.6" y="0.0" width="81.9" height="64.0" rx="1.5"/><rect x="571.8" y="17.8" width="56.5" height="46.2" rx="1.5"/><rect x="629.1" y="24.8" width="9.2" height="39.2" rx="1.5"/><rect x="665.5" y="43.4" width="7.4" height="20.6" rx="1.5"/></svg><em>741 мс</em></div>
+          <p class="note">Справжні фігури з LifeQuest 3.0.0: висота — сила, ширина — час.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="head center rise">
+        <p class="kicker">Можливості</p>
+        <h2>Усе для твоєї пригоди</h2>
+      </div>
+      <div class="features">
+        <article class="feature rise" style="--tone:#ffd23f"><span class="ico"><svg aria-hidden="true"><use href="#i-quest"/></svg></span><h3>Квести й підзавдання</h3><p>Назва — і квест у списку. Таймер фокусу, повтори, дедлайни й кроки всередині.</p></article>
+        <article class="feature rise" style="--tone:#b28cff"><span class="ico"><svg aria-hidden="true"><use href="#i-rank"/></svg></span><h3>Рівні, звання й ранги</h3><p>Шість характеристик на діаграмі, ранги від E до S і досягнення за кожен рубіж.</p></article>
+        <article class="feature rise" style="--tone:#82dff8"><span class="ico"><svg aria-hidden="true"><use href="#i-widget"/></svg></span><h3>Віджети Android</h3><p>Квест, день і прогрес на головному екрані. ✓ і ▶ — просто з віджета.</p></article>
+        <article class="feature rise" style="--tone:#ff8fbf"><span class="ico"><svg aria-hidden="true"><use href="#i-music"/></svg></span><h3>Музика з телефона</h3><p>Сім станцій, які застосунок складає сам, — без аудіофайлів і без інтернету.</p></article>
+        <article class="feature rise" style="--tone:#91f5b6"><span class="ico"><svg aria-hidden="true"><use href="#i-scene"/></svg></span><h3>Живі фони</h3><p>Для кожного світу — намальована сцена, що рухається. Або своє фото, GIF чи відео.</p></article>
+        <article class="feature rise" style="--tone:#e0a56b"><span class="ico"><svg aria-hidden="true"><use href="#i-guide"/></svg></span><h3>Навчання</h3><p>Шість коротких розділів, які підсвічують головне. Пропустити — одним дотиком.</p></article>
+        <article class="feature rise" style="--tone:#8fb0ff"><span class="ico"><svg aria-hidden="true"><use href="#i-update"/></svg></span><h3>Оновлення одним дотиком</h3><p>Значок біля налаштувань, коли вийшла нова версія. Жодних спливаючих вікон.</p></article>
+        <article class="feature rise" style="--tone:#cfe8a9"><span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Твої дані — твої</h3><p>Усе зберігається на пристрої. Резервна копія — одним дотиком, і між Android та iPhone.</p></article>
+        <article class="feature rise" style="--tone:#ffd23f"><span class="ico"><svg aria-hidden="true"><use href="#i-lang"/></svg></span><h3>Три мови</h3><p>Українська, English і 简体中文 — меню, підказки, сповіщення й віджети.</p></article>
+      </div>
+    </section>
+
+    <section class="block" id="screens">
+      <div class="head center rise">
+        <p class="kicker">Ближче</p>
+        <h2>Живе на твоєму телефоні</h2>
+      </div>
+      <div class="shots">
+        <figure class="shot rise"><div class="device"><img src="img/widgets.webp" width="560" height="1212" alt="Головний екран телефона з віджетами LifeQuest" loading="lazy"></div><h3>Віджети</h3><p>Повторюють тему, кольори й фон застосунку.</p></figure>
+        <figure class="shot rise"><div class="device"><img src="img/music.webp" width="560" height="1212" alt="Фонова музика LifeQuest: станції й плеєр" loading="lazy"></div><h3>Саундтрек дня</h3><p>Від «Тихої кав’ярні» до «Глибокого фокусу».</p></figure>
+        <figure class="shot rise"><div class="device"><img src="img/tutorial.webp" width="560" height="1212" alt="Навчання LifeQuest підсвічує кнопку «+»" loading="lazy"></div><h3>Навчання</h3><p>Покаже, що де, з першого запуску.</p></figure>
+      </div>
+    </section>
+
+    <section class="block" id="download">
+      <div class="head center rise">
+        <p class="kicker">Завантажити</p>
+        <h2>Почни свою пригоду</h2>
+        <p id="release-line">Безкоштовно. Без реклами. Без реєстрації.</p>
+      </div>
+      <div class="get">
+        <article class="card rise" id="card-android" style="--tone:#91f5b6">
+          <h3><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>Android<span class="tag">Твій пристрій</span></h3>
+          <a class="btn primary" id="apk" href="https://github.com/Andriy440/LifeQuest/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="apk-text">Завантажити APK</span></a>
+          <a class="btn ghost" id="apk-lite" href="https://github.com/Andriy440/LifeQuest/releases/latest"><span id="apk-lite-text">LifeQuest Lite</span></a>
+          <p class="meta"><span id="apk-meta">Android 8.0 або новіше</span><br>Lite — легка версія для слабших телефонів</p>
+          <ol class="steps"><li>Відкрий завантажений файл.</li><li>Дозволь встановлення з цього джерела, якщо телефон запитає.</li><li>Далі оновлення приходять просто в застосунок.</li></ol>
+        </article>
+        <article class="card rise" id="card-ios" style="--tone:#8fb0ff">
+          <h3><span class="ico"><svg aria-hidden="true"><use href="#i-tablet"/></svg></span>iPhone та iPad<span class="tag">Твій пристрій</span></h3>
+          <a class="btn primary" href="./app/"><svg aria-hidden="true"><use href="#i-phone"/></svg>Відкрити LifeQuest</a>
+          <p class="meta">Без App Store · iOS 16.4 або новіше</p>
+          <ol class="steps"><li>Відкрий цю сторінку в <b>Safari</b> і натисни «Відкрити LifeQuest».</li><li>Натисни <b>«Поділитися»</b> внизу екрана.</li><li>Обери <b>«На початковий екран»</b> → «Додати».</li></ol>
+        </article>
+        <article class="card rise" id="card-desktop" style="--tone:#ffd23f">
+          <h3><span class="ico"><svg aria-hidden="true"><use href="#i-laptop"/></svg></span>Комп’ютер<span class="tag">Твій пристрій</span></h3>
+          <a class="btn primary" href="./app/"><svg aria-hidden="true"><use href="#i-laptop"/></svg>Відкрити веб-версію</a>
+          <p class="meta">Будь-який сучасний браузер · без встановлення</p>
+          <div class="qr">
+            <div class="qr-code"><svg aria-label="QR-код: https://andriy440.github.io/LifeQuest/" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 430" width="220" height="220"><defs><linearGradient id="qrInkS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2a52"/><stop offset="1" stop-color="#4a2366"/></linearGradient></defs><rect width="430" height="430" rx="36" fill="#f6f8fc"/><g fill="url(#qrInkS)"><rect x="120.4" y="30.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="30.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="30.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="30.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="30.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="30.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="30.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="30.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="40.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="40.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="40.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="40.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="40.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="40.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="40.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="40.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="50.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="50.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="50.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="50.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="50.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="50.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="50.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="50.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="50.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="50.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="60.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="70.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="70.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="70.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="70.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="70.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="70.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="70.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="70.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="70.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="70.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="80.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="80.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="80.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="80.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="80.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="80.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="80.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="80.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="80.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="90.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="100.4" width="9.2" height="9.2" rx="3"/><rect x="60.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="70.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="110.4" width="9.2" height="9.2" rx="3"/><rect x="40.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="60.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="80.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="120.4" width="9.2" height="9.2" rx="3"/><rect x="40.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="70.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="130.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="50.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="60.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="140.4" width="9.2" height="9.2" rx="3"/><rect x="40.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="60.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="150.4" width="9.2" height="9.2" rx="3"/><rect x="50.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="60.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="70.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="80.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="160.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="40.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="50.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="70.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="170.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="50.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="180.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="40.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="50.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="60.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="190.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="40.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="70.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="80.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="200.4" width="9.2" height="9.2" rx="3"/><rect x="80.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="210.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="40.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="50.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="70.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="220.4" width="9.2" height="9.2" rx="3"/><rect x="50.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="230.4" width="9.2" height="9.2" rx="3"/><rect x="40.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="50.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="70.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="240.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="60.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="70.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="80.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="250.4" width="9.2" height="9.2" rx="3"/><rect x="40.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="70.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="260.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="50.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="80.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="270.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="50.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="60.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="70.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="80.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="280.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="40.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="80.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="290.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="60.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="80.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="100.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="300.4" width="9.2" height="9.2" rx="3"/><rect x="30.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="60.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="80.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="90.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="310.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="320.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="260.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="330.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="210.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="340.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="290.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="350.4" width="9.2" height="9.2" rx="3"/><rect x="110.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="240.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="360.4" width="9.2" height="9.2" rx="3"/><rect x="120.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="280.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="370.4" width="9.2" height="9.2" rx="3"/><rect x="130.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="150.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="170.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="190.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="200.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="360.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="370.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="380.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="380.4" width="9.2" height="9.2" rx="3"/><rect x="140.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="160.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="180.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="220.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="230.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="250.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="270.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="300.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="310.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="320.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="330.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="340.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="350.4" y="390.4" width="9.2" height="9.2" rx="3"/><rect x="390.4" y="390.4" width="9.2" height="9.2" rx="3"/></g><rect x="35" y="35" width="60" height="60" rx="19" fill="none" stroke="#1d2a52" stroke-width="10"/><rect x="50" y="50" width="30" height="30" rx="9" fill="#a42a5b"/><rect x="335" y="35" width="60" height="60" rx="19" fill="none" stroke="#1d2a52" stroke-width="10"/><rect x="350" y="50" width="30" height="30" rx="9" fill="#a42a5b"/><rect x="35" y="335" width="60" height="60" rx="19" fill="none" stroke="#1d2a52" stroke-width="10"/><rect x="50" y="350" width="30" height="30" rx="9" fill="#a42a5b"/><rect x="174" y="174" width="82" height="82" rx="18.04" fill="#f6f8fc"/></svg><img src="icon-192.png" alt="" width="26" height="26"></div>
+            <p>Наведи камеру телефона на код — і LifeQuest відкриється там.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="head center rise">
+        <p class="kicker">Питання</p>
+        <h2>Коротко про головне</h2>
+      </div>
+      <div class="faq">
+        <details class="rise"><summary>Це справді безкоштовно?</summary><p>Так. Без реклами, без підписок і без реєстрації.</p></details>
+        <details class="rise"><summary>Де зберігаються мої дані?</summary><p>Лише на твоєму пристрої. Резервну копію можна зберегти й перенести на інший телефон — навіть між Android та iPhone.</p></details>
+        <details class="rise"><summary>Чи потрібен інтернет?</summary><p>Ні. Квести, музика й світи працюють без мережі. Інтернет потрібен лише для завантаження й оновлень.</p></details>
+        <details class="rise"><summary>Чим відрізняється LifeQuest Lite?</summary><p>Це полегшена версія — менше мегабайта, тільки класичний стиль, для слабших телефонів. Її можна встановити поруч із повною.</p></details>
+      </div>
+    </section>
+  </div>
 </main>
-<script>
-  // The interactive background: lights in LifeQuest's colours (and a few ★ +XP ✓) drift and link up like a
-  // constellation; they make way for a finger or the pointer, which reaches out to them with light lines, and a
-  // tap throws sparks and a "+XP". Still when the phone asks for less motion; paused in a hidden tab.
-  (() => {
-    const canvas = document.getElementById('bg');
-    const ctx = canvas.getContext('2d');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const colors = ['#ffd23f', '#ff8fbf', '#91f5b6', '#82dff8', '#b5c6ff'];
-    const glyphs = ['★', '+XP', '✓', '◆', '+25', '+50', '+100'];
-    const LINK = 130, REACH = 170, PUSH = 140;
-    const pointer = { x: -1e4, y: -1e4, on: false };
-    let w = 0, h = 0, dots = [], sparks = [], texts = [], last = 0, frameId = 0;
-    const dot = () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3,
-      r: 1.3 + Math.random() * 2.2, c: colors[Math.random() * colors.length | 0],
-      g: Math.random() < .16 ? glyphs[Math.random() * glyphs.length | 0] : null, lit: 0 });
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = innerWidth; h = innerHeight;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(95, Math.max(38, w * h / 15000)));
-      dots = Array.from({ length: count }, (_, i) => dots[i] || dot());
-      if (still) draw();
-    }
-    function burst(x, y) {
-      for (let i = 0; i < 16; i++) {
-        const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 3.5;
-        sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.2, life: 1, c: colors[i % colors.length], r: 1.5 + Math.random() * 2 });
-      }
-      texts.push({ x, y, life: 1, t: Math.random() < 1 / 3 ? '★' : '+XP' });
-      for (const d of dots) {
-        const dx = d.x - x, dy = d.y - y, dist = Math.hypot(dx, dy) || 1;
-        if (dist < 220) { d.vx += dx / dist * 2.2 * (1 - dist / 220); d.vy += dy / dist * 2.2 * (1 - dist / 220); d.lit = 1; }
-      }
-    }
-    function step(dt) {
-      for (const d of dots) {
-        const dx = d.x - pointer.x, dy = d.y - pointer.y, dist = Math.hypot(dx, dy) || 1;
-        if (pointer.on && dist < PUSH) { const f = (1 - dist / PUSH) * .9; d.vx += dx / dist * f; d.vy += dy / dist * f; d.lit = Math.max(d.lit, 1 - dist / PUSH); }
-        d.vx *= .96; d.vy *= .96;
-        const speed = Math.hypot(d.vx, d.vy);
-        if (speed < .12) { d.vx += (Math.random() - .5) * .04; d.vy += (Math.random() - .5) * .04; }
-        d.x += d.vx * dt; d.y += d.vy * dt; d.lit *= .97;
-        if (d.x < -20) d.x = w + 20; else if (d.x > w + 20) d.x = -20;
-        if (d.y < -20) d.y = h + 20; else if (d.y > h + 20) d.y = -20;
-      }
-      for (const s of sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += .06 * dt; s.vx *= .985; s.life -= .018 * dt; }
-      for (const t of texts) { t.y -= .7 * dt; t.life -= .014 * dt; }
-      sparks = sparks.filter(s => s.life > 0); texts = texts.filter(t => t.life > 0);
-    }
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineWidth = 1;
-      for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) {
-        const a = dots[i], b = dots[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-        if (d2 > LINK * LINK) continue;
-        ctx.strokeStyle = `rgba(181, 198, 255, ${(1 - Math.sqrt(d2) / LINK) * .16})`;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-      if (pointer.on) for (const d of dots) {
-        const dist = Math.hypot(d.x - pointer.x, d.y - pointer.y);
-        if (dist > REACH) continue;
-        ctx.strokeStyle = `rgba(255, 210, 63, ${(1 - dist / REACH) * .35})`;
-        ctx.beginPath(); ctx.moveTo(pointer.x, pointer.y); ctx.lineTo(d.x, d.y); ctx.stroke();
-      }
-      for (const d of dots) {
-        ctx.globalAlpha = .55 + d.lit * .45;
-        ctx.fillStyle = d.c;
-        if (d.g) { ctx.font = `700 ${12 + d.r * 2}px Rubik, system-ui, sans-serif`; ctx.fillText(d.g, d.x, d.y); }
-        else { ctx.shadowColor = d.c; ctx.shadowBlur = 8 + d.lit * 14; ctx.beginPath(); ctx.arc(d.x, d.y, d.r + d.lit * 1.5, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; }
-      }
-      for (const s of sparks) { ctx.globalAlpha = Math.max(0, s.life); ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); }
-      ctx.font = "700 22px Oswald, Rubik, sans-serif"; ctx.textAlign = 'center';
-      for (const t of texts) { ctx.globalAlpha = Math.max(0, t.life); ctx.fillStyle = '#ffd23f'; ctx.fillText(t.t, t.x, t.y - 14); }
-      ctx.textAlign = 'start'; ctx.globalAlpha = 1;
-    }
-    function frame(now) {
-      const dt = Math.min(3, (now - (last || now)) / 16.7); last = now;
-      step(dt); draw();
-      frameId = requestAnimationFrame(frame);
-    }
-    resize();
-    addEventListener('resize', resize);
-    if (still) return;
-    addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = true; }, { passive: true });
-    addEventListener('pointerdown', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = true; burst(e.clientX, e.clientY); }, { passive: true });
-    addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') pointer.on = false; }, { passive: true });
-    addEventListener('pointercancel', () => { pointer.on = false; }, { passive: true });
-    document.addEventListener('pointerleave', () => { pointer.on = false; });
-    document.addEventListener('visibilitychange', () => {
-      cancelAnimationFrame(frameId); last = 0;
-      if (!document.hidden) frameId = requestAnimationFrame(frame);
-    });
-    frameId = requestAnimationFrame(frame);
-  })();
 
-  // Highlights the right card for this phone, and points the Android buttons at the newest release's APKs.
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon-192.png" alt="" width="34" height="34">LifeQuest</a>
+    <span id="version">Команда Error404 · ВР-12 · 2026</span>
+    <nav aria-label="Посилання"><a href="./app/">Веб-версія</a><a href="https://github.com/Andriy440/LifeQuest/releases">Усі версії</a><a href="https://github.com/Andriy440/LifeQuest">GitHub</a></nav>
+  </div>
+</footer>
+
+<script>
+  // Which device this is: its card is marked and goes first, and the first button offers what suits it.
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const android = /Android/i.test(navigator.userAgent);
-  const mine = document.getElementById(ios ? 'card-ios' : android ? 'card-android' : '');
+  const device = ios ? 'ios' : android ? 'android' : 'desktop';
+  const mine = document.getElementById('card-' + device);
   if (mine) { mine.classList.add('mine'); mine.parentElement.prepend(mine); }
-  // Sizes as GitHub lists the files (binary units): 3,02 МБ, 900 КБ.
+  const heroGet = document.getElementById('hero-get'), heroText = document.getElementById('hero-get-text');
+  if (ios) { heroGet.href = './app/'; heroText.textContent = 'Відкрити на iPhone'; document.getElementById('hero-web').hidden = true; }
+  if (android) heroText.textContent = 'Завантажити для Android';
+
+  // The newest release from GitHub: links to its APKs, their sizes as GitHub lists them (3,02 МБ, 904 КБ), and the version.
   const size = bytes => bytes >= 1048576 ? (bytes / 1048576).toFixed(2).replace('.', ',') + ' МБ' : Math.round(bytes / 1024) + ' КБ';
   fetch('https://api.github.com/repos/Andriy440/LifeQuest/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status))))
@@ -206,19 +469,40 @@
       const full = apks.find(asset => !/lite/i.test(asset.name));
       const lite = apks.find(asset => /lite/i.test(asset.name));
       if (full) {
-        const button = document.getElementById('apk');
-        button.href = full.browser_download_url;
-        button.textContent = 'Завантажити APK · ' + size(full.size);
+        document.getElementById('apk').href = full.browser_download_url;
+        document.getElementById('apk-text').textContent = 'Завантажити APK · ' + size(full.size);
+        if (android) { heroGet.href = full.browser_download_url; heroText.textContent = 'Завантажити для Android · ' + size(full.size); }
       }
       if (lite) {
-        const button = document.getElementById('apk-lite');
-        button.href = lite.browser_download_url;
-        button.textContent = 'LifeQuest Lite · ' + size(lite.size) + ' — для слабших телефонів';
+        document.getElementById('apk-lite').href = lite.browser_download_url;
+        document.getElementById('apk-lite-text').textContent = 'LifeQuest Lite · ' + size(lite.size);
       }
       document.getElementById('apk-meta').textContent = 'Версія ' + release.tag_name + ' · Android 8.0 або новіше';
-      document.getElementById('version').textContent = 'LifeQuest ' + release.tag_name + ' · Команда Error404 · ВР-12';
+      document.getElementById('release-line').textContent = 'Версія ' + release.tag_name + ' · безкоштовно, без реклами, без реєстрації.';
+      document.getElementById('version').textContent = 'LifeQuest ' + release.tag_name + ' · Команда Error404 · ВР-12 · 2026';
     })
     .catch(() => { /* the buttons keep pointing at the releases page */ });
+
+  // Sections rise into view as you scroll. A row of cards (the worlds, the screens) rises together, one card after
+  // another, so cards still off to the side of a swipeable row are there when swiped to. Once in, each is plain again.
+  // Where less motion is wanted, or the browser cannot tell, everything is simply there.
+  const rising = [...document.querySelectorAll('.rise')];
+  const settle = el => { el.classList.remove('rise', 'in'); el.style.removeProperty('--delay'); };
+  const reveal = target => (target.matches('.rise') ? [target] : [...target.querySelectorAll('.rise')]).forEach((el, i) => {
+    el.style.setProperty('--delay', i * 90 + 'ms');
+    el.addEventListener('transitionend', function done(event) {
+      if (event.target !== el || event.propertyName !== 'opacity') return;
+      el.removeEventListener('transitionend', done);
+      settle(el);
+    });
+    el.classList.add('in');
+  });
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { reveal(entry.target); seen.unobserve(entry.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    new Set(rising.map(el => el.closest('.worlds, .shots') || el)).forEach(target => seen.observe(target));
+  } else rising.forEach(settle);
 </script>
 </body>
 </html>
