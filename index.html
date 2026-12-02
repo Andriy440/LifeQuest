@@ -415,7 +415,7 @@
 
     <div class="stats rise">
       <div><b>6</b><span>світів зі своїм стилем</span></div>
-      <div><b>6</b><span>готових стилів для Класики</span></div>
+      <div><b>7</b><span>готових стилів для Класики</span></div>
       <div><b>7</b><span>музичних станцій</span></div>
       <div><b>3</b><span>мови інтерфейсу</span></div>
     </div>
@@ -444,10 +444,11 @@
       </div>
       <div class="styles">
         <div class="showcase rise">
-          <div class="device"><img id="style-shot" src="img/style-svitanok.webp" width="640" height="1385" alt="LifeQuest у стилі «Світанок»" loading="lazy"></div>
+          <div class="device"><img id="style-shot" src="img/style-pershyi-snih.webp" width="640" height="1385" alt="LifeQuest у стилі «Перший сніг»" loading="lazy"></div>
         </div>
         <div class="rise">
           <div class="style-list" role="group" aria-label="Готові стилі">
+            <button type="button" class="style-pick" data-style="pershyi-snih" style="--tone:#7fb2f0" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#eef4fb"></i><i style="background:#3b7bd4"></i><i style="background:#d2553f"></i><i style="background:#1d2b3d"></i></span><strong>Перший сніг</strong><span class="desc">Засніжені гори, ялини й хатинка з теплим вікном.</span></button>
             <button type="button" class="style-pick" data-style="svitanok" style="--tone:#ff9a7f" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#fff3ec"></i><i style="background:#e0674d"></i><i style="background:#8a5cd6"></i><i style="background:#3d2b2b"></i></span><strong>Світанок</strong><span class="desc">Теплий ранок: корал і лаванда, книжкові заголовки.</span></button>
             <button type="button" class="style-pick" data-style="pivnich" style="--tone:#5ee6cf" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#0a1024"></i><i style="background:#5ee6cf"></i><i style="background:#b79cff"></i><i style="background:#e7ecff"></i></span><strong>Північ</strong><span class="desc">Північне сяйво над горами, бірюза на темно-синьому.</span></button>
             <button type="button" class="style-pick" data-style="sad" style="--tone:#7fd3a2" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#edf5ee"></i><i style="background:#2f6b4f"></i><i style="background:#2f8f62"></i><i style="background:#c47f1f"></i></span><strong>Сад</strong><span class="desc">Великі листки, зелена шапка й рукописні заголовки.</span></button>
@@ -456,7 +457,7 @@
             <button type="button" class="style-pick" data-style="okean" style="--tone:#3fd0e0" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#03182a"></i><i style="background:#3fd0e0"></i><i style="background:#ffd27a"></i><i style="background:#e3f4ff"></i></span><strong>Океан</strong><span class="desc">Глибина, промені світла й бульбашки, бірюзові кнопки.</span></button>
           </div>
           <div class="style-get">
-            <a class="btn primary" id="style-download" href="styles/lifequest-style-svitanok.json" download><svg aria-hidden="true"><use href="#i-down"/></svg><span id="style-download-text">Завантажити «Світанок»</span></a>
+            <a class="btn primary" id="style-download" href="styles/lifequest-style-pershyi-snih.json" download><svg aria-hidden="true"><use href="#i-down"/></svg><span id="style-download-text">Завантажити «Перший сніг»</span></a>
             <ol class="style-steps">
               <li>Завантаж стиль на телефон.</li>
               <li>У LifeQuest відкрий <b>Налаштування → Вигляд і теми → Класика</b>.</li>
@@ -740,6 +741,7 @@
 
   // Ready classic styles: pick one to see it on the phone and get its file.
   const STYLES = {
+    'pershyi-snih': { name: 'Перший сніг', tone: '#3b7bd4' },
     svitanok: { name: 'Світанок', tone: '#e0674d' },
     pivnich: { name: 'Північ', tone: '#5ee6cf' },
     sad: { name: 'Сад', tone: '#5fbf8a' },
@@ -757,7 +759,7 @@
     document.querySelector('.styles .showcase').style.setProperty('--style-tone', style.tone);
   }
   stylePicks.forEach(pick => pick.addEventListener('click', () => pickStyle(pick.dataset.style)));
-  pickStyle('svitanok');
+  pickStyle('pershyi-snih');
 
   // Try a reward: each world's tune and rhythm, the same as in the app.
   const HAPTICS = {"classic":{"complete":[56,42,121],"level":[29,40,29,40,29,67,344]},"cyberpunk":{"complete":[56,45,120],"level":[8,23,6,29,10,42,10,9,9,41,10,9,10,38,28,65,251,42,11,32,8]},"medieval":{"complete":[81,58,15,23,16,23,107],"level":[31,86,56,57,56,51,66,66,16,24,15,21,317]},"forest":{"complete":[57,42,131],"level":[12,51,9,60,11,33,13,53,19,53,27,40,28,64,385]},"cosmic":{"complete":[58,43,122],"level":[170,40,28,36,29,64,436]},"anime":{"complete":[31,26,22,45,13,26,13,27,38,30,24],"level":[9,21,9,22,9,23,9,23,16,28,9,41,16,27,9,37,15,28,11,66,14,28,13,25,99,30,70,31,10]}};

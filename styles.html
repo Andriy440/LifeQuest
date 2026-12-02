@@ -198,9 +198,9 @@
           <div class="loading on" id="loading" aria-hidden="true"><i></i></div>
         </div>
       </div>
-      <div class="now"><b id="now-name">Світанок</b><span id="now-by">Готовий стиль</span></div>
+      <div class="now"><b id="now-name">Перший сніг</b><span id="now-by">Готовий стиль</span></div>
       <div class="stand-actions">
-        <a class="btn primary small" id="now-download" href="styles/lifequest-style-svitanok.json" download><svg aria-hidden="true"><use href="#i-down"/></svg>Завантажити стиль</a>
+        <a class="btn primary small" id="now-download" href="styles/lifequest-style-pershyi-snih.json" download><svg aria-hidden="true"><use href="#i-down"/></svg>Завантажити стиль</a>
         <button type="button" class="btn ghost small" id="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Скинути</button>
       </div>
       <p class="hint">Це справжній застосунок. У примірочній нічого не зберігається, а твій власний LifeQuest лишається як був.</p>
@@ -208,7 +208,7 @@
 
     <div>
       <div class="tabs" role="tablist" aria-label="Стилі">
-        <button type="button" class="tab" role="tab" id="tab-ready" aria-controls="pane-ready" aria-selected="true">Готові <em id="count-ready">6</em></button>
+        <button type="button" class="tab" role="tab" id="tab-ready" aria-controls="pane-ready" aria-selected="true">Готові <em id="count-ready">7</em></button>
         <button type="button" class="tab" role="tab" id="tab-community" aria-controls="pane-community" aria-selected="false">Від спільноти <em id="count-community">0</em></button>
         <button type="button" class="tab" role="tab" id="tab-own" aria-controls="pane-own" aria-selected="false">Свій файл</button>
       </div>
@@ -271,6 +271,7 @@
 <script>
   const $ = id => document.getElementById(id);
   const READY = [
+    { id: 'pershyi-snih', name: 'Перший сніг', tone: '#7fb2f0', mode: 'світлий', desc: 'Засніжені гори, ялини й хатинка з теплим вікном, сніжинки над планером.', swatches: ['#eef4fb', '#3b7bd4', '#d2553f', '#1d2b3d'] },
     { id: 'svitanok', name: 'Світанок', tone: '#ff9a7f', mode: 'світлий', desc: 'Теплий ранок: корал і лаванда, книжкові заголовки.', swatches: ['#fff3ec', '#e0674d', '#8a5cd6', '#3d2b2b'] },
     { id: 'pivnich', name: 'Північ', tone: '#5ee6cf', mode: 'темний', desc: 'Північне сяйво над горами, бірюза на темно-синьому.', swatches: ['#0a1024', '#5ee6cf', '#b79cff', '#e7ecff'] },
     { id: 'sad', name: 'Сад', tone: '#7fd3a2', mode: 'світлий', desc: 'Великі листки, зелена шапка й рукописні заголовки.', swatches: ['#edf5ee', '#2f6b4f', '#2f8f62', '#c47f1f'] },
