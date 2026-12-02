@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta name="lifequest-build" content="5dd6a51196740f1b"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="lifequest-build" content="bb984c2643a9a4ad"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
   // The site's styles page shows LifeQuest wearing a style inside a phone frame (app/?demo). That copy keeps everything
   // in memory, starting from what the page hands it: it never reads or changes this browser's own LifeQuest.
@@ -4264,6 +4264,52 @@ dialog .tool-link + .tool-link { margin-top: 8px; }
 .quest-options summary .icon { width: 18px; height: 18px; }
 .quest-today input:checked + span { color: var(--purple); }
 
+
+.quest-today {
+  position: relative;
+  flex: 0 0 auto;
+  padding-inline: 14px;
+  font-size: .78rem;
+  color: var(--text-soft);
+}
+.quest-today input { position: absolute; opacity: 0; pointer-events: none; }
+.quest-today:has(input:checked) {
+  border-color: var(--purple);
+  background: color-mix(in srgb, var(--purple) 15%, var(--panel));
+  color: var(--purple);
+  font-weight: 650;
+}
+.quest-today:has(input:focus-visible) { outline: 2px solid var(--purple); outline-offset: 2px; }
+.quest-options { position: relative; flex: 0 0 auto; }
+.quest-options summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 14px;
+  list-style: none;
+  font-size: .78rem;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+.quest-options summary::-webkit-details-marker { display: none; }
+.quest-options[open] summary { border-color: var(--purple); color: var(--purple); }
+.quest-options .quest-option-controls {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 25;
+  display: grid;
+  gap: 7px;
+  width: min(240px, 80vw);
+  padding: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--control-radius);
+  background: var(--panel);
+  box-shadow: 0 12px 30px #0004;
+}
+.quest-options .quest-action { width: 100%; min-height: 44px; font-size: .85rem; }
+.quest-options #quest-sort { width: 100%; max-width: none; min-height: 43px; font-size: max(16px, .8rem); }
+
 @media (max-width: 700px) {
   
   body[data-view="all"] .intro {
@@ -4278,31 +4324,13 @@ dialog .tool-link + .tool-link { margin-top: 8px; }
   
   .quest-tools { flex-wrap: nowrap; gap: 6px; margin-bottom: 10px; }
   .quest-search { flex: 1 1 110px; flex-basis: 110px; padding-inline: 10px; }
-  .quest-today {
-    position: relative;
-    flex: 0 0 auto;
-    padding-inline: 11px;
-    font-size: .78rem;
-    color: var(--text-soft);
-  }
-  .quest-today input { position: absolute; opacity: 0; pointer-events: none; }
-  .quest-today:has(input:checked) {
-    border-color: var(--purple);
-    background: color-mix(in srgb, var(--purple) 15%, var(--panel));
-    color: var(--purple);
-    font-weight: 650;
-  }
-  .quest-today:has(input:focus-visible) { outline: 2px solid var(--purple); outline-offset: 2px; }
-  .quest-options { position: relative; flex: 0 0 auto; }
+  .quest-today { padding-inline: 11px; }
   .quest-options summary {
     display: grid;
     place-items: center;
     width: 44px;
     padding: 0;
-    list-style: none;
   }
-  .quest-options summary::-webkit-details-marker { display: none; }
-  .quest-options[open] summary { border-color: var(--purple); color: var(--purple); }
   .quest-options-label {
     position: absolute;
     width: 1px;
@@ -4311,22 +4339,6 @@ dialog .tool-link + .tool-link { margin-top: 8px; }
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  .quest-options .quest-option-controls {
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    z-index: 25;
-    display: grid;
-    gap: 7px;
-    width: min(240px, 80vw);
-    padding: 9px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--control-radius);
-    background: var(--panel);
-    box-shadow: 0 12px 30px #0004;
-  }
-  .quest-options .quest-action { width: 100%; min-height: 44px; font-size: .85rem; }
-  .quest-options #quest-sort { width: 100%; max-width: none; min-height: 43px; font-size: max(16px, .8rem); }
   #add-btn { width: 46px; padding: 0; flex: 0 0 46px; }
   #add-btn [data-world-copy] { display: none; }
   #add-btn .icon { width: 20px; height: 20px; }
@@ -4390,7 +4402,7 @@ dialog .tool-link + .tool-link { margin-top: 8px; }
 :root[data-style-corners] .task.task-expanded { border-radius: var(--card-radius); }
 :root[data-style-corners] :is(.music-bar, .main-nav, .tabs, .day-summary, .stats-card, .journey-card, .profile-dock) { border-radius: var(--radius); }
 :root[data-style-corners] :is(.main-nav button, .tab, .task-reward, .stat-tag) { border-radius: var(--control-radius); }
-:root[data-style-corners="round"] :is(.primary-button, .secondary-button, .quest-search, .quest-today, #add-btn) { border-radius: 999px; }
+:root[data-style-corners="round"] :is(.primary-button, .secondary-button, .quest-search, .quest-today, .quest-options summary, #add-btn) { border-radius: 999px; }
 
 
 :root[data-style-cards="flat"] .task.task-expanded {
@@ -4415,7 +4427,7 @@ dialog .tool-link + .tool-link { margin-top: 8px; }
   --glass: color-mix(in srgb, var(--panel) 55%, transparent);
   --glass-line: color-mix(in srgb, var(--text) 16%, transparent);
 }
-:root[data-style-cards="glass"] :is(.task.task-expanded, .intro, .music-bar, .tabs, .quest-search, .quest-today, .quest-tools button, .main-nav, .panel, .day-summary) {
+:root[data-style-cards="glass"] :is(.task.task-expanded, .intro, .music-bar, .tabs, .quest-search, .quest-today, .quest-options summary, .quest-tools button, .main-nav, .panel, .day-summary) {
   background-color: var(--glass);
   border-color: var(--glass-line);
   -webkit-backdrop-filter: blur(14px) saturate(1.25);
@@ -4572,7 +4584,7 @@ dialog .tool-link + .tool-link { margin-top: 8px; }
   background: var(--action);
   color: var(--action-ink);
 }
-:root[data-style-colors~="icons"] :is(.topbar .icon-button, .main-nav button, .quest-action, .secondary-button, .quest-tools button, .music-bar button) .icon,
+:root[data-style-colors~="icons"] :is(.topbar .icon-button, .main-nav button, .quest-action, .secondary-button, .quest-tools button, .quest-options summary, .music-bar button) .icon,
 :root[data-style-colors~="icons"] .brand-mark { color: var(--custom-icons); }
 
 

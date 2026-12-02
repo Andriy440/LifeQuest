@@ -495,7 +495,8 @@
   drop.addEventListener('drop', event => showOwn(event.dataTransfer.files[0]));
 
   $('reset').addEventListener('click', () => showInPhone(current ? current.style : null));
-  tryOn(ready[0]);
+  // A link from the main page can name a ready style (styles.html#sakura): the phone starts in it.
+  tryOn(ready.find(entry => '#' + entry.id === location.hash) || ready[0]);
 </script>
 </body>
 </html>
