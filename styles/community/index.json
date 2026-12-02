@@ -1,1 +1,22 @@
-{"styles": []}
+{
+ "styles": [
+  {
+   "id": "vohnyshche-3",
+   "issue": 3,
+   "name": "Вогнище",
+   "author": "Mandr",
+   "description": "",
+   "file": "styles/community/lifequest-style-vohnyshche-3.json",
+   "picture": "styles/community/lifequest-style-vohnyshche-3.webp",
+   "tone": "#ff8a3d",
+   "mode": "dark",
+   "colors": [
+    "#110c0b",
+    "#1e1512",
+    "#ff8a3d",
+    "#f6e9df"
+   ],
+   "added": "2026-12-02"
+  }
+ ]
+}
