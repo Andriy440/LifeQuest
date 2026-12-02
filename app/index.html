@@ -1,8 +1,35 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta name="lifequest-build" content="92e2f2d5a9e1f114"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="lifequest-build" content="5dd6a51196740f1b"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
+  // The site's styles page shows LifeQuest wearing a style inside a phone frame (app/?demo). That copy keeps everything
+  // in memory, starting from what the page hands it: it never reads or changes this browser's own LifeQuest.
+  if (/[?&]demo(?:[=&]|$)/.test(location.search)) (function () {
+    var start = {};
+    try { if (window.parent !== window && typeof window.parent.lifeQuestDemo === 'function') start = window.parent.lifeQuestDemo() || {}; } catch (e) { /* on its own: a fresh start */ }
+    function store(data) {
+      return {
+        getItem: function (k) { return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
+        setItem: function (k, v) { data[k] = String(v); },
+        removeItem: function (k) { delete data[k]; },
+        clear: function () { for (var k in data) delete data[k]; },
+        key: function (i) { var keys = Object.keys(data); return i < keys.length ? keys[i] : null; },
+        get length() { return Object.keys(data).length; }
+      };
+    }
+    var data = {};
+    for (var key in start) if (typeof start[key] === 'string') data[key] = start[key];
+    Object.defineProperty(window, 'localStorage', { configurable: true, value: store(data) });
+    Object.defineProperty(window, 'sessionStorage', { configurable: true, value: store({}) });
+    try { Object.defineProperty(window, 'indexedDB', { configurable: true, value: undefined }); } catch (e) { /* the gallery then lives in memory anyway */ }
+    window.LIFEQUEST_DEMO = true;
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest && e.target.closest('a[href]');
+      if (link && link.getAttribute('href').charAt(0) !== '#') e.preventDefault();
+    }, true);
+    window.open = function () { return null; };
+  })();
   window.lifeQuestUpdateInsets = top => document.documentElement.style.setProperty('--android-safe-top', Math.max(0, Number(top) || 0) + 'px');
   if (window.LifeQuestAndroid?.safeTopInset) window.lifeQuestUpdateInsets(window.LifeQuestAndroid.safeTopInset());
   window.WebToApk?.splashHold?.();
@@ -4384,6 +4411,19 @@ dialog .tool-link + .tool-link { margin-top: 8px; }
 :root[data-style-cards="stripe"] .task.task-expanded.done { border-left-color: var(--lime); }
 :root[data-style-cards="stripe"] .task.task-expanded.failed { border-left-color: var(--quest-danger); }
 
+:root[data-style-cards="glass"] {
+  --glass: color-mix(in srgb, var(--panel) 55%, transparent);
+  --glass-line: color-mix(in srgb, var(--text) 16%, transparent);
+}
+:root[data-style-cards="glass"] :is(.task.task-expanded, .intro, .music-bar, .tabs, .quest-search, .quest-today, .quest-tools button, .main-nav, .panel, .day-summary) {
+  background-color: var(--glass);
+  border-color: var(--glass-line);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+}
+:root[data-style-cards="glass"] .task.task-expanded { box-shadow: 0 12px 30px -20px #000a; }
+:root[data-style-cards="glass"] .task-bottom { border-top-color: var(--glass-line); }
+
 
 :root[data-style-quest-layout="compact"] .task.task-expanded {
   display: grid;
@@ -7946,6 +7986,7 @@ const PHRASES = [
 ["Картинка фону в цьому стилі пошкоджена.", "The background picture in this style is damaged.", "此样式中的背景图片已损坏。"],
 ["Картинка фону в цьому стилі завелика.", "The background picture in this style is too large.", "此样式中的背景图片太大。"],
 ["Фон стилю", "Style background", "样式背景"],
+["Скло", "Glass", "玻璃"],
 ];
 
 return { PHRASES };
@@ -8626,7 +8667,7 @@ const STYLE_OPTIONS = [
   ] },
   { key: 'cards', label: 'Картки квестів', options: [
     { id: 'outline', name: 'Контур' }, { id: 'flat', name: 'Плоскі' }, { id: 'lifted', name: 'З тінню' },
-    { id: 'stripe', name: 'Смуга групи' },
+    { id: 'stripe', name: 'Смуга групи' }, { id: 'glass', name: 'Скло' },
   ] },
   { key: 'questLayout', label: 'Список квестів', options: [
     { id: 'full', name: 'Докладний' }, { id: 'compact', name: 'Компактний' },

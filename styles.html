@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Стилі LifeQuest — приміряй наживо</title>
+<meta name="description" content="Стилі для Класики LifeQuest: приміряй наживо в справжньому застосунку, завантаж готовий або додай свій.">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Стилі LifeQuest — приміряй наживо">
+<meta property="og:description" content="Готові стилі й стилі від спільноти для Класики LifeQuest. Приміряй, завантаж або додай свій.">
+<meta property="og:url" content="https://andriy440.github.io/LifeQuest/styles.html">
+<meta property="og:image" content="https://andriy440.github.io/LifeQuest/img/og-styles.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070a14; --ink: #f3f5fb; --soft: #d7ddef; --muted: #a3acc7; --line: rgba(255, 255, 255, .09); --line2: rgba(255, 255, 255, .16);
+    --panel: rgba(255, 255, 255, .035); --panel2: rgba(255, 255, 255, .06);
+    --gold: #ffd23f; --gold2: #ffb648; --pink: #ff8fbf; --violet: #b28cff; --green: #91f5b6;
+    --radius: 28px; --gutter: max(20px, env(safe-area-inset-left)); --tone: #e0674d;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { background: var(--bg); color: var(--ink); font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  body { min-height: 100dvh; overflow-x: hidden; line-height: 1.5; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  ::selection { background: #ffd23f55; }
+  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .sky::before { content: ""; position: absolute; inset: -20%;
+    background: radial-gradient(38% 30% at 18% 12%, #3d548e55, transparent 70%), radial-gradient(34% 28% at 86% 8%, #6b3fa04d, transparent 70%),
+      radial-gradient(40% 32% at 70% 62%, color-mix(in srgb, var(--tone) 22%, transparent), transparent 70%);
+    transition: background .8s ease; }
+  .wrap { position: relative; z-index: 1; width: min(1180px, 100%); margin: 0 auto; padding-left: var(--gutter); padding-right: max(20px, env(safe-area-inset-right)); }
+  main { overflow-x: hidden; overflow-x: clip; }
+
+  .bar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    background: rgba(7, 10, 20, .62); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+  .bar .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .5px; text-transform: uppercase; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 6px 18px #0008; }
+  .bar nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; color: var(--muted); }
+  .bar nav a { text-decoration: none; transition: color .2s; }
+  .bar nav a:hover, .bar nav a[aria-current] { color: var(--ink); }
+  .bar .get-small { margin-left: 8px; }
+  @media (max-width: 760px) { .bar nav { display: none; } .bar .get-small { margin-left: auto; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 20px; border-radius: 16px; border: 0;
+    text-decoration: none; font: 600 16px/1.1 'Rubik', system-ui, sans-serif; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn.primary { color: #1a1205; background: linear-gradient(135deg, var(--gold), var(--gold2)); box-shadow: 0 10px 30px #ffb64838, inset 0 1px 0 #fff6; }
+  .btn.primary:hover { transform: translateY(-2px); }
+  .btn.ghost { color: var(--ink); background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line2); }
+  .btn.ghost:hover { background: rgba(255, 255, 255, .1); }
+  .btn.small { min-height: 40px; padding: 0 16px; border-radius: 12px; font-size: 14px; }
+  .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  :is(.btn, a, button, .tab, .drop):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  .intro { padding-top: 56px; padding-bottom: 10px; }
+  .kicker { font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; font-size: 14px; color: var(--gold); }
+  h1 { margin-top: 12px; font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -1px; line-height: 1; font-size: clamp(44px, 7vw, 88px); text-wrap: balance; }
+  h1 span { background: linear-gradient(100deg, var(--gold) 10%, var(--pink) 55%, var(--violet) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro p { margin-top: 16px; max-width: 640px; font-size: clamp(17px, 1.6vw, 20px); color: var(--soft); text-wrap: pretty; }
+  h2 { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -.3px; line-height: 1.05; font-size: clamp(30px, 4vw, 46px); text-wrap: balance; }
+
+  /* The studio: the real app in a phone, the styles beside it. */
+  .studio { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 36px; }
+  .stand { position: sticky; top: 88px; display: grid; justify-items: center; gap: 14px; }
+  .stand::before { content: ""; position: absolute; left: 50%; top: 40%; width: 130%; height: 80%; transform: translate(-50%, -50%); border-radius: 50%; z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 40%, transparent), transparent); filter: blur(26px); transition: background .6s ease; }
+  .phone { position: relative; width: min(340px, 86vw); padding: 11px; border-radius: 50px; background: linear-gradient(160deg, #2a3150, #0c101c 60%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), inset 0 0 0 1px rgba(255, 255, 255, .06), 0 50px 90px -20px rgba(0, 0, 0, .75); }
+  .screen { position: relative; overflow: hidden; border-radius: 40px; background: #0b0f1a; aspect-ratio: 390 / 844; }
+  .screen iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .8)); background: #0b0f1a; }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(8, 11, 22, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .loading.on { opacity: 1; }
+  .loading i { width: 36px; height: 36px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .2); border-top-color: var(--gold); animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .now { text-align: center; }
+  .now b { display: block; font-family: 'Oswald', sans-serif; font-size: 26px; letter-spacing: .3px; text-transform: uppercase; color: color-mix(in srgb, var(--tone) 70%, #fff); }
+  .now span { color: var(--muted); font-size: 14px; }
+  .stand-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .hint { max-width: 320px; text-align: center; color: var(--muted); font-size: 13px; }
+
+  .tabs { display: flex; gap: 6px; padding: 6px; border-radius: 18px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tab { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 0; border-radius: 13px; background: transparent; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .tab[aria-selected="true"] { background: rgba(255, 255, 255, .1); color: var(--ink); }
+  .tab em { font-style: normal; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, .1); }
+  .pane { margin-top: 22px; }
+  .pane[hidden] { display: none; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .style-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; overflow: hidden; border-radius: 24px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line);
+    transition: transform .2s ease, box-shadow .2s ease; }
+  .style-card:hover { transform: translateY(-3px); }
+  .style-card[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--card-tone), 0 22px 50px -26px var(--card-tone); }
+  .thumb { position: relative; height: 210px; overflow: hidden; background: #0b0f1a; cursor: pointer; border: 0; padding: 0; width: 100%; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s ease; }
+  .style-card:hover .thumb img { transform: scale(1.04); }
+  /* A drawn little planner in the style's own colours, for styles that come without a screenshot. */
+  .mock { position: absolute; inset: 0; padding: 18px 16px; background: var(--m-bg) center / cover no-repeat; display: grid; align-content: start; gap: 10px; }
+  .mock::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--m-bg-color) 20%, transparent), color-mix(in srgb, var(--m-bg-color) 55%, transparent)); }
+  .mock > * { position: relative; }
+  .mock .m-head { height: 46px; border-radius: 14px; background: color-mix(in srgb, var(--m-panel) 82%, transparent); display: flex; align-items: center; padding: 0 12px; gap: 8px; }
+  .mock .m-head i { width: 18px; height: 18px; border-radius: 6px; background: var(--m-button); }
+  .mock .m-head b { width: 60%; height: 10px; border-radius: 6px; background: var(--m-text); opacity: .8; }
+  .mock .m-card { border-radius: 14px; padding: 12px; background: color-mix(in srgb, var(--m-panel) 82%, transparent); display: grid; gap: 7px; }
+  .mock .m-card b { height: 9px; border-radius: 6px; background: var(--m-text); opacity: .85; }
+  .mock .m-card b + b { width: 70%; opacity: .45; }
+  .mock .m-card i { justify-self: end; width: 70px; height: 22px; border-radius: 9px; background: var(--m-button); }
+  .card-body { display: grid; gap: 8px; padding: 16px 18px 18px; }
+  .card-body h3 { display: flex; align-items: center; gap: 10px; font-family: 'Oswald', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: var(--card-ink, var(--ink)); }
+  .card-body h3 .mode { margin-left: auto; font: 500 12px 'Rubik', sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .card-body p { color: var(--soft); font-size: 14px; }
+  .card-body .by { color: var(--muted); font-size: 13px; }
+  .swatches { display: flex; gap: 5px; }
+  .swatches i { width: 18px; height: 18px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+  .card-actions { display: grid; gap: 8px; margin-top: 4px; }
+  .card-actions .btn { min-height: 42px; padding: 0 12px; font-size: 14px; border-radius: 12px; }
+  .empty { display: grid; justify-items: start; gap: 12px; padding: 26px; border-radius: 24px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); }
+  .empty b { font-size: 19px; color: var(--ink); }
+
+  .drop { display: grid; place-items: center; gap: 8px; min-height: 180px; padding: 26px; border-radius: 24px; text-align: center; cursor: pointer;
+    background: var(--panel); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14); border: 2px dashed rgba(255, 255, 255, .22); transition: background-color .2s, border-color .2s; }
+  .drop:hover, .drop.over { background: rgba(255, 210, 63, .07); border-color: var(--gold); }
+  .drop svg { width: 34px; height: 34px; color: var(--gold); }
+  .drop b { font-size: 18px; }
+  .drop span { color: var(--muted); font-size: 14px; }
+  .own { display: grid; gap: 14px; margin-top: 16px; padding: 20px; border-radius: 24px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+  .own[hidden] { display: none; }
+  .own .error { color: #ffb4a2; }
+  .own dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; }
+  .own dt { color: var(--muted); }
+  .own-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { position: relative; padding-left: 40px; color: var(--soft); counter-increment: step; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255, 255, 255, .08); color: var(--gold); font: 600 14px 'Rubik', sans-serif; }
+  .note { color: var(--muted); font-size: 14px; }
+
+  .block { padding-top: 90px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+  .panel-card { padding: 28px; border-radius: var(--radius); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 16px; align-content: start; }
+  .panel-card h3 { font-size: 21px; }
+  @media (max-width: 900px) {
+    .studio { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .stand { position: relative; top: 0; }
+    .two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .thumb { height: 180px; } .cards { grid-template-columns: 1fr 1fr; gap: 12px; } .card-body { padding: 12px 12px 14px; } .card-body h3 { font-size: 18px; } .card-body p { display: none; } }
+  @media (max-width: 360px) { .cards { grid-template-columns: 1fr; } }
+
+  footer { margin-top: 110px; padding: 36px 0 calc(36px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 14px; }
+  footer .brand { font-size: 18px; color: var(--ink); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer nav a { text-decoration: none; } footer nav a:hover { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .style-card, .thumb img { transition: none; } }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10zM14 3.5v5h5M12 11.5v6m0-6-2.5 2.5M12 11.5l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 12 16-8-6 16-2.5-6.5zM11.5 13.5 20 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon-192.png" alt="" width="34" height="34">LifeQuest</a>
+    <nav aria-label="Розділи"><a href="./">Головна</a><a href="./styles.html" aria-current="page">Стилі</a><a href="#add">Додати свій</a><a href="./#download">Завантажити</a></nav>
+    <a class="btn primary small get-small" href="./#download">Завантажити</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <p class="kicker">Стилі для Класики</p>
+    <h1>Приміряй <span>стиль</span></h1>
+    <p>У телефоні — справжній LifeQuest у вибраному стилі. Натискай, виконуй квести, гортай. Сподобалось — завантаж стиль і відкрий його в застосунку.</p>
+  </section>
+
+  <section class="studio wrap" aria-label="Примірочна">
+    <div class="stand">
+      <div class="phone">
+        <div class="screen" id="screen">
+          <iframe id="demo" title="LifeQuest у вибраному стилі" loading="eager"></iframe>
+          <div class="loading on" id="loading" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <div class="now"><b id="now-name">Світанок</b><span id="now-by">Готовий стиль</span></div>
+      <div class="stand-actions">
+        <a class="btn primary small" id="now-download" href="styles/lifequest-style-svitanok.json" download><svg aria-hidden="true"><use href="#i-down"/></svg>Завантажити стиль</a>
+        <button type="button" class="btn ghost small" id="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Скинути</button>
+      </div>
+      <p class="hint">Це справжній застосунок. У примірочній нічого не зберігається, а твій власний LifeQuest лишається як був.</p>
+    </div>
+
+    <div>
+      <div class="tabs" role="tablist" aria-label="Стилі">
+        <button type="button" class="tab" role="tab" id="tab-ready" aria-controls="pane-ready" aria-selected="true">Готові <em id="count-ready">6</em></button>
+        <button type="button" class="tab" role="tab" id="tab-community" aria-controls="pane-community" aria-selected="false">Від спільноти <em id="count-community">0</em></button>
+        <button type="button" class="tab" role="tab" id="tab-own" aria-controls="pane-own" aria-selected="false">Свій файл</button>
+      </div>
+      <div class="pane" id="pane-ready" role="tabpanel" aria-labelledby="tab-ready"><div class="cards" id="ready-cards"></div></div>
+      <div class="pane" id="pane-community" role="tabpanel" aria-labelledby="tab-community" hidden><div class="cards" id="community-cards"></div></div>
+      <div class="pane" id="pane-own" role="tabpanel" aria-labelledby="tab-own" hidden>
+        <label class="drop" id="drop">
+          <input type="file" id="own-file" accept=".json,application/json" hidden>
+          <svg aria-hidden="true"><use href="#i-file"/></svg>
+          <b>Перетягни сюди файл стилю</b>
+          <span>або натисни, щоб обрати · <code>lifequest-style-….json</code></span>
+        </label>
+        <div class="own" id="own" hidden>
+          <p id="own-message"></p>
+          <dl id="own-details"></dl>
+          <div class="own-actions" id="own-actions">
+            <a class="btn primary small" id="own-send" href="https://github.com/Andriy440/LifeQuest/issues/new?template=style.yml" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Надіслати на модерацію</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="add">
+    <p class="kicker">Спільнота</p>
+    <h2>Додай свій стиль</h2>
+    <div class="two">
+      <div class="panel-card">
+        <h3>Як надіслати</h3>
+        <ol class="steps">
+          <li>У LifeQuest відкрий <b>Налаштування → Вигляд і теми → Класика</b>, збери свій вигляд і натисни <b>«Зберегти у файл»</b>.</li>
+          <li>Перевір файл тут, у вкладці <b>«Свій файл»</b>: стиль одразу з’явиться в телефоні.</li>
+          <li>Натисни <b>«Надіслати на модерацію»</b>, перетягни файл у форму й опиши стиль. Потрібен безкоштовний акаунт GitHub.</li>
+          <li>Після перевірки стиль з’явиться у вкладці <b>«Від спільноти»</b> з твоїм ім’ям.</li>
+        </ol>
+        <button type="button" class="btn ghost" id="go-own"><svg aria-hidden="true"><use href="#i-file"/></svg>Перевірити свій файл</button>
+      </div>
+      <div class="panel-card">
+        <h3>Як відкрити стиль у застосунку</h3>
+        <ol class="steps">
+          <li>Завантаж стиль на телефон.</li>
+          <li>У LifeQuest: <b>Налаштування → Вигляд і теми → Класика</b>.</li>
+          <li>Натисни <b>«Відкрити з файлу»</b> — і готово. Передумав? <b>«Повернути попередній вигляд»</b>.</li>
+        </ol>
+        <p class="note">Стилі відкриваються в LifeQuest 3.0.1 і новіших — на Android, iPhone і в браузері. Кожен стиль перевіряє модератор: лише кольори, шрифти й картинка, нічого більше.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon-192.png" alt="" width="34" height="34">LifeQuest</a>
+    <span>Команда Error404 · ВР-12 · 2026</span>
+    <nav aria-label="Посилання"><a href="./">Головна</a><a href="./app/">Веб-версія</a><a href="https://github.com/Andriy440/LifeQuest/issues?q=label%3A%D1%81%D1%82%D0%B8%D0%BB%D1%8C">Заявки на стилі</a></nav>
+  </div>
+</footer>
+
+<script id="demo-seed" type="application/json">{"version":2,"name":"Гість","title":"Шукач пригод","avatar":"lifequest-crest","totalXP":225,"groups":[{"id":"strength","name":"Сила","color":"#fa9274","max":100,"autoMax":true,"milestone":0,"icon":"dumbbell"},{"id":"intelligence","name":"Інтелект","color":"#9e93ff","max":100,"autoMax":true,"milestone":0,"icon":"book"},{"id":"endurance","name":"Витривалість","color":"#f5c775","max":100,"autoMax":true,"milestone":0,"icon":"heart"},{"id":"discipline","name":"Дисципліна","color":"#73cfae","max":100,"autoMax":true,"milestone":0,"icon":"target"},{"id":"charisma","name":"Харизма","color":"#eb95c1","max":100,"autoMax":true,"milestone":0,"icon":"sparkles"},{"id":"creativity","name":"Креативність","color":"#7fb8ef","max":100,"autoMax":true,"milestone":0,"icon":"palette"}],"archivedGroups":[],"stats":{"strength":11,"intelligence":12,"endurance":13,"discipline":10,"charisma":10,"creativity":12},"completedCount":4,"history":[{"taskId":"ad297f46-82e8-49d0-80fa-fac3a8b0687a","title":"Прочитати розділ книги","stat":"intelligence","xp":50,"statGain":2,"date":"2026-12-01","at":"2026-12-01T21:18:43.457Z"},{"taskId":"7cd66442-d956-44eb-bd52-f31588690d63","title":"Пробігти 3 км","stat":"endurance","xp":100,"statGain":3,"date":"2026-12-01","at":"2026-12-01T21:18:43.457Z"},{"taskId":"055338b2-3f95-440a-8d5c-e5f5924c4c8d","title":"Ранкова зарядка","stat":"strength","xp":25,"statGain":1,"date":"2026-12-01","at":"2026-12-01T21:18:43.457Z"},{"taskId":"4007f987-1fdc-4a50-a6ed-5d8d3f59f4f7","title":"Намалювати ескіз","stat":"creativity","xp":50,"statGain":2,"date":"2026-12-01","at":"2026-12-01T21:18:43.457Z"}],"failureHistory":[],"extras":{"overview":{"classic":["chart","world","timers","day","level","profile"],"cyberpunk":["chart","world","timers","day","level","profile"],"medieval":["chart","world","timers","day","level","profile"],"forest":["chart","world","timers","day","level","profile"],"cosmic":["chart","world","timers","day","level","profile"],"anime":["chart","world","timers","day","level","profile"],"goc":["chart","world","timers","day","level","profile"]},"expeditions":[],"relicRuns":[],"season":"auto","forestAudio":{"rain":35,"wind":18,"birds":12},"plantTask":"","heraldry":"","focus":{"work":25,"rest":5,"began":0,"elapsed":0}},"tasks":[{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-01","subtasks":[],"stepDay":null,"restDates":[],"id":"ad297f46-82e8-49d0-80fa-fac3a8b0687a","title":"Прочитати розділ книги","stat":"intelligence","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":"2026-12-01T21:18:43.457Z","lastCompletedDate":"2026-12-01"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-01","subtasks":[],"stepDay":null,"restDates":[],"id":"7cd66442-d956-44eb-bd52-f31588690d63","title":"Пробігти 3 км","stat":"endurance","difficulty":"hard","xp":100,"statGain":3,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":"2026-12-01T21:18:43.457Z","lastCompletedDate":"2026-12-01"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-01","subtasks":[],"stepDay":null,"restDates":[],"id":"055338b2-3f95-440a-8d5c-e5f5924c4c8d","title":"Ранкова зарядка","stat":"strength","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":"2026-12-01T21:18:43.457Z","lastCompletedDate":"2026-12-01"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-01","subtasks":[],"stepDay":null,"restDates":[],"id":"4007f987-1fdc-4a50-a6ed-5d8d3f59f4f7","title":"Намалювати ескіз","stat":"creativity","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":"2026-12-01T21:18:43.457Z","lastCompletedDate":"2026-12-01"},{"status":"active","description":"Обери стиль поруч — і LifeQuest одразу його вдягне. А тоді натисни «Виконати».","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"id":"dc68b534-6749-4616-9de7-7c07d04d13f0","title":"Спробувати новий стиль","stat":"creativity","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":25,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"id":"a29ceaee-b956-4752-85f8-4d630dbc7819","title":"Фокус-сесія 25 хвилин","stat":"discipline","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"id":"94a8865e-67e0-4962-9ca8-8b5e5b8e11d3","title":"Ранкова розтяжка","stat":"strength","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"daily","done":false,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"id":"4a0240ea-469c-40dc-a48a-334c690545d8","title":"Подзвонити бабусі","stat":"charisma","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"id":"bc538dd9-b469-4933-91b0-042288e1454b","title":"Вивчити 10 нових слів","stat":"intelligence","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":null,"lastCompletedDate":null}],"settings":{"sound":false,"reduceMotion":false,"backgroundMotion":true,"haptics":false,"defaultStatGain":null,"radarScale":null,"sealedQuest":"","notifications":{"enabled":false,"timerWarning":true,"timerExpired":true,"questCompleted":false,"levelUp":true,"dailyReminder":false,"reminderTime":"19:00","warningMinutes":5,"quietEnabled":true,"quietStart":"22:00","quietEnd":"08:00","vibrate":true,"silent":false},"theme":"classic","colorMode":"theme","backgroundImage":"","themeProfiles":{"classic":{"palette":"theme","accent":"#3d548e","reward":"#236348","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":70,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"cyberpunk":{"palette":"theme","accent":"#91f5b6","reward":"#ffce79","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":85,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"medieval":{"palette":"theme","accent":"#803b32","reward":"#47542d","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":80,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"forest":{"palette":"theme","accent":"#b8df9d","reward":"#f1d297","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":85,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"cosmic":{"palette":"theme","accent":"#82dff8","reward":"#d1eb9a","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":90,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"anime":{"palette":"theme","accent":"#d6336f","reward":"#2f63c8","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":85,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"goc":{"palette":"theme","accent":"#9cc8ff","reward":"#ffffff","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":80,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}}}}}</script>
+<script>
+  const $ = id => document.getElementById(id);
+  const READY = [
+    { id: 'svitanok', name: 'Світанок', tone: '#ff9a7f', mode: 'світлий', desc: 'Теплий ранок: корал і лаванда, книжкові заголовки.', swatches: ['#fff3ec', '#e0674d', '#8a5cd6', '#3d2b2b'] },
+    { id: 'pivnich', name: 'Північ', tone: '#5ee6cf', mode: 'темний', desc: 'Північне сяйво над горами, бірюза на темно-синьому.', swatches: ['#0a1024', '#5ee6cf', '#b79cff', '#e7ecff'] },
+    { id: 'sad', name: 'Сад', tone: '#7fd3a2', mode: 'світлий', desc: 'Великі листки, зелена шапка й рукописні заголовки.', swatches: ['#edf5ee', '#2f6b4f', '#2f8f62', '#c47f1f'] },
+    { id: 'syntveiv', name: 'Синтвейв', tone: '#ff6fe0', mode: 'темний', desc: 'Смугасте сонце над неоновою сіткою, друкарський шрифт.', swatches: ['#120822', '#ff4fd8', '#5ee7ff', '#f7e9ff'] },
+    { id: 'sakura', name: 'Сакура', tone: '#ff8fb0', mode: 'світлий', desc: 'Квітуча гілка й пелюстки, тонкі книжкові заголовки.', swatches: ['#fff4f7', '#e0567f', '#6c7cd6', '#3a2430'] },
+    { id: 'okean', name: 'Океан', tone: '#3fd0e0', mode: 'темний', desc: 'Глибина, промені світла й бульбашки, бірюзові кнопки.', swatches: ['#03182a', '#3fd0e0', '#ffd27a', '#e3f4ff'] },
+  ];
+  const SEED = JSON.parse($('demo-seed').textContent);
+  const PICTURE = /^data:(image\/(?:webp|jpeg|png|gif)|video\/(?:mp4|webm));base64,([A-Za-z0-9+/]+={0,2})$/;
+  const LIMIT = 8 * 1024 * 1024;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /** The same checks LifeQuest makes when it opens a style file. */
+  function readStyle(text) {
+    let file;
+    if (typeof text !== 'string' || text.length > 12 * 1024 * 1024) throw new Error('Файл завеликий для стилю.');
+    try { file = JSON.parse(text); } catch { throw new Error('Це не файл стилю LifeQuest.'); }
+    if (!file || typeof file !== 'object' || file.kind !== 'lifequest-style' || !file.look || typeof file.look !== 'object' || !Number.isInteger(file.version) || file.version < 1) throw new Error('Це не файл стилю LifeQuest.');
+    if (file.version > 1) throw new Error('Цей стиль зроблено в новішій версії LifeQuest.');
+    if (file.world !== 'classic') throw new Error('Цей стиль не для Класики.');
+    let picture = null;
+    if (file.picture != null) {
+      const match = typeof file.picture?.data === 'string' ? PICTURE.exec(file.picture.data) : null;
+      if (!match) throw new Error('Картинка фону в цьому стилі пошкоджена.');
+      const bytes = Math.floor(match[2].length * 3 / 4);
+      if (bytes > LIMIT) throw new Error('Картинка фону в цьому стилі завелика.');
+      picture = { type: match[1], data: file.picture.data, bytes, kind: match[1].startsWith('video/') ? 'video' : String(file.picture.kind || 'photo') };
+    }
+    const name = typeof file.name === 'string' ? file.name.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 40) : '';
+    return { name: name || 'Стиль', colorMode: ['theme', 'light', 'dark'].includes(file.colorMode) ? file.colorMode : 'theme', look: file.look, picture };
+  }
+
+  // What the phone's LifeQuest starts from: the demo quests wearing the chosen style. The picture goes into the
+  // in-memory gallery (the copy in the frame keeps everything in memory).
+  let demoData = null;
+  function wear(style) {
+    const state = structuredClone(SEED);
+    const data = { 'lifequest-onboarding-v1': '1', 'lifequest-language': 'uk', 'lifequest-install-hint': 'closed' };
+    if (style) {
+      const look = { ...style.look };
+      const still = style.picture && /^data:image\/(webp|jpeg|png);/.test(style.picture.data);
+      if (look.background === 'image' && still) {
+        look.backgroundId = 'demo-picture';
+        data['lifequest-background-photos-v1'] = JSON.stringify([{ id: 'demo-picture', name: style.name, data: style.picture.data, addedAt: 1 }]);
+      } else if (look.background === 'image') look.background = 'theme';
+      state.settings = { ...state.settings, theme: 'classic', colorMode: style.colorMode, themeProfiles: { ...(state.settings.themeProfiles || {}), classic: look } };
+    }
+    data['lifequest-v1'] = JSON.stringify(state);
+    return data;
+  }
+  window.lifeQuestDemo = () => demoData;
+
+  const frame = $('demo'), loading = $('loading');
+  // The copy in the frame asks for its data when it starts, so a reload shows the latest choice. Until the app has
+  // opened there (the first load may still be on its way), the frame simply opens it again.
+  function showInPhone(style) {
+    demoData = wear(style);
+    loading.classList.add('on');
+    let here = '';
+    try { here = frame.contentWindow.location.href; } catch { /* not there yet */ }
+    if (/\/app\/\?demo$/.test(here)) frame.contentWindow.location.reload();
+    else frame.src = 'app/?demo';
+  }
+  frame.addEventListener('load', () => setTimeout(() => loading.classList.remove('on'), 350));
+  // The app is drawn for a phone 390 px wide: the frame scales it to the phone on the page.
+  new ResizeObserver(([entry]) => $('screen').style.setProperty('--k', entry.contentRect.width / 390)).observe($('screen'));
+
+  let current = null;
+  function choose(entry, style) {
+    current = { entry, style };
+    document.documentElement.style.setProperty('--tone', entry.tone || '#e0674d');
+    $('now-name').textContent = style.name;
+    $('now-by').textContent = entry.author ? 'Від ' + entry.author : entry.own ? 'Твій файл' : 'Готовий стиль';
+    const link = $('now-download');
+    if (entry.file) { link.href = entry.file; link.removeAttribute('aria-disabled'); } else { link.removeAttribute('href'); link.setAttribute('aria-disabled', 'true'); }
+    document.querySelectorAll('.style-card').forEach(card => card.setAttribute('aria-current', String(card.dataset.key === entry.key)));
+    showInPhone(style);
+  }
+  async function tryOn(entry) {
+    try {
+      const text = await (await fetch(entry.file)).text();
+      choose(entry, readStyle(text));
+      if (matchMedia('(max-width: 900px)').matches) document.querySelector('.stand').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    } catch (error) { alert(error.message || 'Не вдалося відкрити стиль.'); }
+  }
+
+  function card(entry, { shot, mock }) {
+    const article = document.createElement('article');
+    article.className = 'style-card';
+    article.dataset.key = entry.key;
+    article.style.setProperty('--card-tone', entry.tone);
+    article.style.setProperty('--card-ink', entry.tone);
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'thumb';
+    thumb.setAttribute('aria-label', 'Приміряти «' + entry.name + '»');
+    if (shot) {
+      const img = new Image();
+      img.src = shot; img.alt = ''; img.loading = 'lazy'; img.width = 640; img.height = 1385;
+      thumb.append(img);
+    } else {
+      const m = document.createElement('div');
+      m.className = 'mock';
+      const c = mock.colors;
+      m.style.setProperty('--m-bg-color', c[0]);
+      m.style.setProperty('--m-bg', mock.picture ? 'url("' + encodeURI(mock.picture) + '")' : c[0]);
+      m.style.setProperty('--m-panel', c[1] || '#ffffff');
+      m.style.setProperty('--m-button', c[2] || entry.tone);
+      m.style.setProperty('--m-text', c[3] || '#222222');
+      m.innerHTML = '<div class="m-head"><i></i><b></b></div><div class="m-card"><b></b><b></b><i></i></div><div class="m-card"><b></b><b></b><i></i></div>';
+      thumb.append(m);
+    }
+    thumb.addEventListener('click', () => tryOn(entry));
+    const body = document.createElement('div');
+    body.className = 'card-body';
+    const h3 = document.createElement('h3');
+    h3.textContent = entry.name;
+    const mode = document.createElement('span');
+    mode.className = 'mode';
+    mode.textContent = entry.mode || '';
+    h3.append(mode);
+    body.append(h3);
+    if (entry.desc) { const p = document.createElement('p'); p.textContent = entry.desc; body.append(p); }
+    if (entry.author) { const by = document.createElement('span'); by.className = 'by'; by.textContent = 'Від ' + entry.author; body.append(by); }
+    const sw = document.createElement('div');
+    sw.className = 'swatches';
+    sw.setAttribute('aria-hidden', 'true');
+    (entry.swatches || []).slice(0, 4).forEach(color => { const i = document.createElement('i'); i.style.background = color; sw.append(i); });
+    body.append(sw);
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+    const tryButton = document.createElement('button');
+    tryButton.type = 'button';
+    tryButton.className = 'btn ghost';
+    tryButton.innerHTML = '<svg aria-hidden="true"><use href="#i-eye"/></svg><span></span>';
+    tryButton.querySelector('span').textContent = 'Приміряти';
+    tryButton.addEventListener('click', () => tryOn(entry));
+    const get = document.createElement('a');
+    get.className = 'btn primary';
+    get.href = entry.file;
+    get.setAttribute('download', '');
+    get.innerHTML = '<svg aria-hidden="true"><use href="#i-down"/></svg><span></span>';
+    get.querySelector('span').textContent = 'Завантажити';
+    actions.append(tryButton, get);
+    body.append(actions);
+    article.append(thumb, body);
+    return article;
+  }
+
+  // Ready styles.
+  const ready = READY.map(style => ({ ...style, key: 'ready-' + style.id, file: 'styles/lifequest-style-' + style.id + '.json' }));
+  $('ready-cards').append(...ready.map(entry => card(entry, { shot: 'img/style-' + entry.id + '.webp' })));
+  $('count-ready').textContent = ready.length;
+
+  // Styles from the community, published after moderation (styles/community/index.json).
+  const SAFE_FILE = /^styles\/community\/[a-z0-9-]{1,80}\.json$/;
+  const SAFE_PICTURE = /^styles\/community\/[a-z0-9-]{1,80}\.(?:webp|jpg|png)$/;
+  const COLOR = /^#[0-9a-f]{6}$/i;
+  fetch('styles/community/index.json', { cache: 'no-cache' })
+    .then(response => response.ok ? response.json() : { styles: [] })
+    .catch(() => ({ styles: [] }))
+    .then(index => {
+      const list = (Array.isArray(index.styles) ? index.styles : []).filter(item => item && SAFE_FILE.test(item.file)).map(item => ({
+        key: 'community-' + String(item.id).replace(/[^a-z0-9-]/gi, ''),
+        name: String(item.name || 'Стиль').slice(0, 40), author: String(item.author || '').slice(0, 40), desc: String(item.description || '').slice(0, 140),
+        file: item.file, tone: COLOR.test(item.tone) ? item.tone : '#ffd23f', mode: item.mode === 'dark' ? 'темний' : 'світлий',
+        swatches: (Array.isArray(item.colors) ? item.colors : []).filter(c => COLOR.test(c)),
+        picture: SAFE_PICTURE.test(item.picture || '') ? item.picture : '',
+      }));
+      $('count-community').textContent = list.length;
+      if (!list.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.innerHTML = '<b>Тут з’являтимуться ваші стилі</b><p>Поки що порожньо — стань першим! Збережи свій стиль у LifeQuest і надішли його на модерацію.</p><a class="btn primary small" href="#add">Як додати свій стиль</a>';
+        $('community-cards').append(empty);
+        return;
+      }
+      $('community-cards').append(...list.map(entry => card(entry, { mock: { colors: entry.swatches, picture: entry.picture } })));
+      const wanted = location.hash.match(/^#community-([a-z0-9-]+)$/i);
+      const hit = wanted && list.find(entry => entry.key === 'community-' + wanted[1]);
+      if (hit) { selectTab('community'); tryOn(hit); }
+    });
+
+  // Tabs.
+  const TABS = ['ready', 'community', 'own'];
+  function selectTab(id) {
+    TABS.forEach(name => {
+      $('tab-' + name).setAttribute('aria-selected', String(name === id));
+      $('pane-' + name).hidden = name !== id;
+    });
+  }
+  TABS.forEach(name => $('tab-' + name).addEventListener('click', () => selectTab(name)));
+  $('go-own').addEventListener('click', () => { selectTab('own'); document.querySelector('.studio').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); });
+
+  // Your own file: checked here, shown in the phone, and sent for moderation.
+  function showOwn(file) {
+    const own = $('own'), message = $('own-message'), details = $('own-details');
+    own.hidden = false;
+    details.replaceChildren();
+    $('own-actions').hidden = true;
+    if (!file) return;
+    if (file.size > 12 * 1024 * 1024) { message.className = 'error'; message.textContent = 'Файл завеликий для стилю.'; return; }
+    file.text().then(text => {
+      const style = readStyle(text);
+      message.className = '';
+      message.textContent = 'Стиль «' + style.name + '» прочитано — він уже в телефоні.';
+      const rows = [['Режим', style.colorMode === 'dark' ? 'темний' : style.colorMode === 'light' ? 'світлий' : 'як у теми'],
+        ['Фон', style.picture ? (style.picture.kind === 'video' ? 'відео' : style.picture.kind === 'animated' ? 'анімація' : 'картинка') + ' · ' + Math.max(1, Math.round(style.picture.bytes / 1024)) + ' КБ' : 'без картинки']];
+      if (style.picture && !/^data:image\/(webp|jpeg|png);/.test(style.picture.data)) rows.push(['У телефоні', 'анімований фон видно в застосунку']);
+      for (const [term, value] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = term; dd.textContent = value; details.append(dt, dd); }
+      $('own-send').href = 'https://github.com/Andriy440/LifeQuest/issues/new?template=style.yml&title=' + encodeURIComponent('Стиль: ' + style.name) + '&name=' + encodeURIComponent(style.name);
+      $('own-actions').hidden = false;
+      choose({ key: 'own', name: style.name, tone: COLOR.test(style.look && style.look.accent) ? style.look.accent : '#ffd23f', own: true }, style);
+    }).catch(error => { message.className = 'error'; message.textContent = error.message || 'Не вдалося прочитати файл.'; });
+  }
+  $('own-file').addEventListener('change', event => { showOwn(event.target.files[0]); event.target.value = ''; });
+  const drop = $('drop');
+  ['dragenter', 'dragover'].forEach(type => drop.addEventListener(type, event => { event.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(type => drop.addEventListener(type, event => { event.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', event => showOwn(event.dataTransfer.files[0]));
+
+  $('reset').addEventListener('click', () => showInPhone(current ? current.style : null));
+  tryOn(ready[0]);
+</script>
+</body>
+</html>
