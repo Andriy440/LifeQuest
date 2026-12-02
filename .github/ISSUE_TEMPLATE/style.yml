@@ -1,0 +1,44 @@
+name: 🎨 Новий стиль для Класики
+description: Запропонуй свій стиль LifeQuest — після перевірки він з’явиться на сайті в галереї «Від спільноти».
+title: "Стиль: "
+labels: ["стиль"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Збережи стиль у LifeQuest: **Налаштування → Вигляд і теми → Класика → «Зберегти у файл»**.
+        Перевірити, як він виглядає, можна на [сторінці стилів](https://andriy440.github.io/LifeQuest/styles.html) у вкладці «Свій файл».
+  - type: input
+    id: name
+    attributes:
+      label: Назва стилю
+      placeholder: Світанок
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Як тебе підписати
+      description: Ім’я чи нікнейм — його побачать на сайті поруч зі стилем.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Коротко про стиль
+      description: Одне-два речення, до 140 символів.
+      placeholder: Теплі кольори, книжкові заголовки й намальований світанок.
+  - type: textarea
+    id: file
+    attributes:
+      label: Файл стилю
+      description: Перетягни сюди файл `lifequest-style-….json`. Якщо GitHub його не прийме, стисни у `.zip` і перетягни архів.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Права
+      options:
+        - label: Картинка фону моя або я маю право нею ділитися, і стиль можна показати на сайті LifeQuest.
+          required: true

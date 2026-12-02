@@ -1,0 +1,31 @@
+# Styles from the community: a style sent through the «Новий стиль для Класики» form is checked and the result is
+# commented on the issue. A moderator's label publishes it: «схвалено» puts it on the site (gh-pages, styles/community),
+# «відхилено» closes the issue, «знято» takes a published style down. Only people who can label issues can do that.
+name: Стилі від спільноти
+on:
+  issues:
+    types: [opened, edited, labeled]
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency:
+  group: community-styles
+  cancel-in-progress: false
+jobs:
+  style:
+    if: contains(github.event.issue.labels.*.name, 'стиль') || github.event.label.name == 'стиль'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: Check or publish the style
+        run: node .github/scripts/style-bot.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SITE_DIR: site
