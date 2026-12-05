@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://andriy440.github.io/LifeQuest/styles.html">
 <meta property="og:image" content="https://andriy440.github.io/LifeQuest/img/og-styles.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script>if (/[?&]present(?:[=&]|$)/.test(location.search)) document.documentElement.classList.add('present');</script>
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,6 +164,25 @@
   footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
   footer nav a { text-decoration: none; } footer nav a:hover { color: var(--ink); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .style-card, .thumb img { transition: none; } }
+
+  /* The presentation's panel (styles.html?present): only the galleries, in a frame over the live demo. A style picked
+     here goes to the presentation's phone instead of the phone on this page. */
+  .present-head { display: none; }
+  html.present { scroll-behavior: auto; }
+  .present .bar, .present .intro, .present .stand, .present #add, .present footer, .present #tab-own, .present .empty .btn { display: none; }
+  .present .wrap { width: 100%; padding: 0 26px; }
+  .present .studio { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 22px; padding-bottom: 26px; }
+  .present .present-head { display: grid; gap: 4px; margin-bottom: 16px; }
+  .present .present-head h2 { font-size: 34px; }
+  .present .present-head h2 span { background: linear-gradient(100deg, var(--gold) 10%, var(--pink) 60%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .present .present-head .error { color: #ffb4a2; font-size: 14px; }
+  .present .present-head .error:empty { display: none; }
+  .present .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .present .thumb { height: 196px; }
+  .present .card-body { gap: 6px; padding: 12px 14px 14px; }
+  .present .card-body h3 { font-size: 19px; }
+  .present .card-body p { display: none; }
+  .present .style-card[aria-current="true"] .card-actions .btn { background: linear-gradient(135deg, #91f5b6, #5fd6a0); }
 </style>
 </head>
 <body>
@@ -207,6 +227,7 @@
     </div>
 
     <div>
+      <div class="present-head"><p class="kicker">Стилі для Класики</p><h2>Обери стиль — <span>і він уже в телефоні</span></h2><p class="error" id="present-error" role="status"></p></div>
       <div class="tabs" role="tablist" aria-label="Стилі">
         <button type="button" class="tab" role="tab" id="tab-ready" aria-controls="pane-ready" aria-selected="true">Готові <em id="count-ready">8</em></button>
         <button type="button" class="tab" role="tab" id="tab-community" aria-controls="pane-community" aria-selected="false">Від спільноти <em id="count-community">0</em></button>
@@ -267,7 +288,7 @@
   </div>
 </footer>
 
-<script id="demo-seed" type="application/json">{"version":2,"name":"Гість","title":"Шукач пригод","avatar":"lifequest-crest","totalXP":225,"groups":[{"id":"strength","name":"Сила","color":"#fa9274","max":100,"autoMax":true,"milestone":0,"icon":"dumbbell"},{"id":"intelligence","name":"Інтелект","color":"#9e93ff","max":100,"autoMax":true,"milestone":0,"icon":"book"},{"id":"endurance","name":"Витривалість","color":"#f5c775","max":100,"autoMax":true,"milestone":0,"icon":"heart"},{"id":"discipline","name":"Дисципліна","color":"#73cfae","max":100,"autoMax":true,"milestone":0,"icon":"target"},{"id":"charisma","name":"Харизма","color":"#eb95c1","max":100,"autoMax":true,"milestone":0,"icon":"sparkles"},{"id":"creativity","name":"Креативність","color":"#7fb8ef","max":100,"autoMax":true,"milestone":0,"icon":"palette"}],"archivedGroups":[],"stats":{"strength":11,"intelligence":12,"endurance":13,"discipline":10,"charisma":10,"creativity":12},"completedCount":4,"history":[{"taskId":"ad297f46-82e8-49d0-80fa-fac3a8b0687a","title":"Прочитати розділ книги","stat":"intelligence","xp":50,"statGain":2,"date":"2026-12-01","at":"2026-12-01T21:18:43.457Z"},{"taskId":"7cd66442-d956-44eb-bd52-f31588690d63","title":"Пробігти 3 км","stat":"endurance","xp":100,"statGain":3,"date":"2026-12-01","at":"2026-12-01T21:18:43.457Z"},{"taskId":"055338b2-3f95-440a-8d5c-e5f5924c4c8d","title":"Ранкова зарядка","stat":"strength","xp":25,"statGain":1,"date":"2026-12-01","at":"2026-12-01T21:18:43.457Z"},{"taskId":"4007f987-1fdc-4a50-a6ed-5d8d3f59f4f7","title":"Намалювати ескіз","stat":"creativity","xp":50,"statGain":2,"date":"2026-12-01","at":"2026-12-01T21:18:43.457Z"}],"failureHistory":[],"extras":{"overview":{"classic":["chart","world","timers","day","level","profile"],"cyberpunk":["chart","world","timers","day","level","profile"],"medieval":["chart","world","timers","day","level","profile"],"forest":["chart","world","timers","day","level","profile"],"cosmic":["chart","world","timers","day","level","profile"],"anime":["chart","world","timers","day","level","profile"],"goc":["chart","world","timers","day","level","profile"]},"expeditions":[],"relicRuns":[],"season":"auto","forestAudio":{"rain":35,"wind":18,"birds":12},"plantTask":"","heraldry":"","focus":{"work":25,"rest":5,"began":0,"elapsed":0}},"tasks":[{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-01","subtasks":[],"stepDay":null,"restDates":[],"id":"ad297f46-82e8-49d0-80fa-fac3a8b0687a","title":"Прочитати розділ книги","stat":"intelligence","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":"2026-12-01T21:18:43.457Z","lastCompletedDate":"2026-12-01"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-01","subtasks":[],"stepDay":null,"restDates":[],"id":"7cd66442-d956-44eb-bd52-f31588690d63","title":"Пробігти 3 км","stat":"endurance","difficulty":"hard","xp":100,"statGain":3,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":"2026-12-01T21:18:43.457Z","lastCompletedDate":"2026-12-01"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-01","subtasks":[],"stepDay":null,"restDates":[],"id":"055338b2-3f95-440a-8d5c-e5f5924c4c8d","title":"Ранкова зарядка","stat":"strength","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":"2026-12-01T21:18:43.457Z","lastCompletedDate":"2026-12-01"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-01","subtasks":[],"stepDay":null,"restDates":[],"id":"4007f987-1fdc-4a50-a6ed-5d8d3f59f4f7","title":"Намалювати ескіз","stat":"creativity","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":"2026-12-01T21:18:43.457Z","lastCompletedDate":"2026-12-01"},{"status":"active","description":"Обери стиль поруч — і LifeQuest одразу його вдягне. А тоді натисни «Виконати».","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"id":"dc68b534-6749-4616-9de7-7c07d04d13f0","title":"Спробувати новий стиль","stat":"creativity","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":25,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"id":"a29ceaee-b956-4752-85f8-4d630dbc7819","title":"Фокус-сесія 25 хвилин","stat":"discipline","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"id":"94a8865e-67e0-4962-9ca8-8b5e5b8e11d3","title":"Ранкова розтяжка","stat":"strength","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"daily","done":false,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"id":"4a0240ea-469c-40dc-a48a-334c690545d8","title":"Подзвонити бабусі","stat":"charisma","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"id":"bc538dd9-b469-4933-91b0-042288e1454b","title":"Вивчити 10 нових слів","stat":"intelligence","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-02T00:18:43.457Z","completedAt":null,"lastCompletedDate":null}],"settings":{"sound":false,"reduceMotion":false,"backgroundMotion":true,"haptics":false,"defaultStatGain":null,"radarScale":null,"sealedQuest":"","notifications":{"enabled":false,"timerWarning":true,"timerExpired":true,"questCompleted":false,"levelUp":true,"dailyReminder":false,"reminderTime":"19:00","warningMinutes":5,"quietEnabled":true,"quietStart":"22:00","quietEnd":"08:00","vibrate":true,"silent":false},"theme":"classic","colorMode":"theme","backgroundImage":"","themeProfiles":{"classic":{"palette":"theme","accent":"#3d548e","reward":"#236348","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":70,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"cyberpunk":{"palette":"theme","accent":"#91f5b6","reward":"#ffce79","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":85,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"medieval":{"palette":"theme","accent":"#803b32","reward":"#47542d","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":80,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"forest":{"palette":"theme","accent":"#b8df9d","reward":"#f1d297","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":85,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"cosmic":{"palette":"theme","accent":"#82dff8","reward":"#d1eb9a","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":90,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"anime":{"palette":"theme","accent":"#d6336f","reward":"#2f63c8","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":85,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"goc":{"palette":"theme","accent":"#9cc8ff","reward":"#ffffff","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":80,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}}}}}</script>
+<script id="demo-seed" type="application/json">{"version":2,"name":"Гість","title":"Шукач пригод","avatar":"lifequest-crest","totalXP":275,"groups":[{"id":"strength","name":"Сила","color":"#fa9274","max":100,"autoMax":true,"milestone":0,"icon":"dumbbell"},{"id":"intelligence","name":"Інтелект","color":"#9e93ff","max":100,"autoMax":true,"milestone":0,"icon":"book"},{"id":"endurance","name":"Витривалість","color":"#f5c775","max":100,"autoMax":true,"milestone":0,"icon":"heart"},{"id":"discipline","name":"Дисципліна","color":"#73cfae","max":100,"autoMax":true,"milestone":0,"icon":"target"},{"id":"charisma","name":"Харизма","color":"#eb95c1","max":100,"autoMax":true,"milestone":0,"icon":"sparkles"},{"id":"creativity","name":"Креативність","color":"#7fb8ef","max":100,"autoMax":true,"milestone":0,"icon":"palette"}],"archivedGroups":[],"stats":{"strength":11,"intelligence":12,"endurance":13,"discipline":11,"charisma":11,"creativity":12},"completedCount":6,"history":[{"taskId":"2337dc1f-1347-444f-a0f8-7d0e418a353d","title":"Ранкова зарядка","stat":"strength","xp":25,"statGain":1,"date":"2026-11-29","at":"2026-11-29T18:20:00.000Z"},{"taskId":"f9980097-86b0-4b32-a9bb-4194a3197c41","title":"Прочитати розділ книги","stat":"intelligence","xp":50,"statGain":2,"date":"2026-11-30","at":"2026-11-30T18:20:00.000Z"},{"taskId":"28dbe20c-da48-43af-82a2-85dbba0d96f8","title":"Пробігти 3 км","stat":"endurance","xp":100,"statGain":3,"date":"2026-12-01","at":"2026-12-01T18:20:00.000Z"},{"taskId":"2544967e-f7a9-4c00-9078-63549a4ca861","title":"Написати план тижня","stat":"discipline","xp":25,"statGain":1,"date":"2026-12-02","at":"2026-12-02T18:20:00.000Z"},{"taskId":"78719569-492f-4f32-88f7-09477508ec15","title":"Намалювати ескіз","stat":"creativity","xp":50,"statGain":2,"date":"2026-12-03","at":"2026-12-03T18:20:00.000Z"},{"taskId":"7525c11f-851a-4810-bf82-e9bc6325986c","title":"Подзвонити другу","stat":"charisma","xp":25,"statGain":1,"date":"2026-12-04","at":"2026-12-04T18:20:00.000Z"}],"failureHistory":[],"extras":{"overview":{"classic":["chart","world","timers","day","level","profile"],"cyberpunk":["chart","world","timers","day","level","profile"],"medieval":["chart","world","timers","day","level","profile"],"forest":["chart","world","timers","day","level","profile"],"cosmic":["chart","world","timers","day","level","profile"],"anime":["chart","world","timers","day","level","profile"],"goc":["chart","world","timers","day","level","profile"]},"expeditions":[],"relicRuns":[],"season":"auto","forestAudio":{"rain":35,"wind":18,"birds":12},"plantTask":"","heraldry":"","focus":{"work":25,"rest":5,"began":0,"elapsed":0}},"tasks":[{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-11-29","subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-11-29","id":"2337dc1f-1347-444f-a0f8-7d0e418a353d","title":"Ранкова зарядка","stat":"strength","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-11-29T08:00:00.000Z","completedAt":"2026-11-29T18:20:00.000Z","lastCompletedDate":"2026-11-29"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-11-30","subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-11-30","id":"f9980097-86b0-4b32-a9bb-4194a3197c41","title":"Прочитати розділ книги","stat":"intelligence","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-11-30T08:00:00.000Z","completedAt":"2026-11-30T18:20:00.000Z","lastCompletedDate":"2026-11-30"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-01","subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-12-01","id":"28dbe20c-da48-43af-82a2-85dbba0d96f8","title":"Пробігти 3 км","stat":"endurance","difficulty":"hard","xp":100,"statGain":3,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-01T08:00:00.000Z","completedAt":"2026-12-01T18:20:00.000Z","lastCompletedDate":"2026-12-01"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-02","subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-12-02","id":"2544967e-f7a9-4c00-9078-63549a4ca861","title":"Написати план тижня","stat":"discipline","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-02T08:00:00.000Z","completedAt":"2026-12-02T18:20:00.000Z","lastCompletedDate":"2026-12-02"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-03","subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-12-03","id":"78719569-492f-4f32-88f7-09477508ec15","title":"Намалювати ескіз","stat":"creativity","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-03T08:00:00.000Z","completedAt":"2026-12-03T18:20:00.000Z","lastCompletedDate":"2026-12-03"},{"status":"done","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":1,"statusChangedDate":"2026-12-04","subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-12-04","id":"7525c11f-851a-4810-bf82-e9bc6325986c","title":"Подзвонити другу","stat":"charisma","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":true,"createdAt":"2026-12-04T08:00:00.000Z","completedAt":"2026-12-04T18:20:00.000Z","lastCompletedDate":"2026-12-04"},{"status":"active","description":"Обери стиль поруч — і LifeQuest одразу його вдягне. А тоді натисни «Виконати».","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":"2026-12-06T23:59:59.999Z","failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-12-05","id":"8e60f569-47b8-46af-b341-1892b6a35543","title":"Спробувати новий стиль","stat":"creativity","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-05T07:30:00.000Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":25,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-12-05","id":"bd2cb8ac-431a-44b9-81a3-f4eb1f9123ea","title":"Фокус-сесія 25 хвилин","stat":"discipline","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-05T07:30:00.000Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":null,"failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-12-05","id":"e7e05999-d6d7-47f6-88a5-fd7c56af04de","title":"Ранкова розтяжка","stat":"strength","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"daily","done":false,"createdAt":"2026-12-05T07:30:00.000Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":"2026-12-06T23:59:59.999Z","failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-12-05","id":"6354191b-544f-4ec6-a9a1-b655712ee37a","title":"Подзвонити бабусі","stat":"charisma","difficulty":"easy","xp":25,"statGain":1,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-05T07:30:00.000Z","completedAt":null,"lastCompletedDate":null},{"status":"active","description":"","timerMinutes":0,"startedAt":null,"deadlineAt":null,"dueAt":"2026-12-08T23:59:59.999Z","failedAt":null,"failureReason":"","attempts":0,"statusChangedDate":null,"subtasks":[],"stepDay":null,"restDates":[],"penalty":true,"missCheckedDate":"2026-12-05","id":"77fe4202-860a-4cba-9db4-2f07bb244f8a","title":"Вивчити 10 нових слів","stat":"intelligence","difficulty":"medium","xp":50,"statGain":2,"weekdays":[],"repeat":"once","done":false,"createdAt":"2026-12-05T07:30:00.000Z","completedAt":null,"lastCompletedDate":null}],"settings":{"sound":true,"reduceMotion":false,"backgroundMotion":true,"haptics":true,"defaultStatGain":null,"radarScale":null,"sealedQuest":"","autoLimit":"difficulty","questPenalty":true,"feedbackDefaults":302,"feedbackNotice":false,"notifications":{"enabled":true,"timerWarning":true,"timerExpired":true,"questCompleted":true,"levelUp":true,"dailyReminder":true,"reminderTime":"19:00","streakReminder":true,"streakTime":"20:00","warningMinutes":5,"quietEnabled":true,"quietStart":"22:00","quietEnd":"08:00","vibrate":true,"silent":false},"theme":"classic","colorMode":"theme","backgroundImage":"","themeProfiles":{"classic":{"palette":"theme","accent":"#3d548e","reward":"#236348","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":70,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"cyberpunk":{"palette":"theme","accent":"#91f5b6","reward":"#ffce79","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":85,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"medieval":{"palette":"theme","accent":"#803b32","reward":"#47542d","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":80,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"forest":{"palette":"theme","accent":"#b8df9d","reward":"#f1d297","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":85,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"cosmic":{"palette":"theme","accent":"#82dff8","reward":"#d1eb9a","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":90,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"anime":{"palette":"theme","accent":"#d6336f","reward":"#2f63c8","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":85,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}},"goc":{"palette":"theme","accent":"#9cc8ff","reward":"#ffffff","background":"theme","backgroundId":"","backgroundFit":"cover","backgroundPosition":"center","backgroundStrength":80,"density":"normal","textSize":"normal","decorations":true,"style":{"font":"system","headingFont":"same","headingStyle":"bold","corners":"soft","cards":"outline","questLayout":"full","paper":"cool","buttons":"filled","header":"card","colors":{"bg":"","panel":"","text":"","line":"","header":"","tabs":"","nav":"","buttons":"","icons":""}}}}},"demoDay":"2026-12-05"}</script>
 <script>
   const $ = id => document.getElementById(id);
   const READY = [
@@ -284,6 +305,10 @@
   const PICTURE = /^data:(image\/(?:webp|jpeg|png|gif)|video\/(?:mp4|webm));base64,([A-Za-z0-9+/]+={0,2})$/;
   const LIMIT = 8 * 1024 * 1024;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // In the presentation (styles.html?present) a picked style goes to the frame's parent, the presentation's player,
+  // which takes it only from this site and checks it again. The files are public, so the message names no target.
+  const PRESENT = document.documentElement.classList.contains('present');
+  const toPlayer = message => { try { parent.postMessage({ source: 'lifequest-styles', ...message }, '*'); } catch { /* alone */ } };
 
   /** The same checks LifeQuest makes when it opens a style file. */
   function readStyle(text) {
@@ -307,9 +332,33 @@
 
   // What the phone's LifeQuest starts from: the demo quests wearing the chosen style. The picture goes into the
   // in-memory gallery (the copy in the frame keeps everything in memory).
+  // The demo's dates move with the calendar: its seed was written for demoDay, and every date in it moves by the days
+  // passed since, so the streak and the quests' terms look the same on whatever day the demo is opened.
+  function freshDemo(state) {
+    var made = /^(\d{4})-(\d{2})-(\d{2})$/.exec((state && state.demoDay) || '');
+    if (!made) return state;
+    delete state.demoDay;
+    var now = new Date(), from = new Date(+made[1], made[2] - 1, +made[3], 12), to = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+    var days = Math.round((to - from) / 864e5);
+    if (!days) return state;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var move = function (v) {
+      var d, m;
+      if (typeof v === 'string') {
+        if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(v)) { d = new Date(v); d.setDate(d.getDate() + days); return d.toISOString(); }
+        m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+        if (m) { d = new Date(+m[1], m[2] - 1, +m[3] + days, 12); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+        return v;
+      }
+      if (Array.isArray(v)) { for (var i = 0; i < v.length; i++) v[i] = move(v[i]); return v; }
+      if (v && typeof v === 'object') { for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) v[k] = move(v[k]); return v; }
+      return v;
+    };
+    return move(state);
+  }
   let demoData = null;
   function wear(style) {
-    const state = structuredClone(SEED);
+    const state = freshDemo(structuredClone(SEED));
     const data = { 'lifequest-onboarding-v1': '1', 'lifequest-language': 'uk', 'lifequest-install-hint': 'closed' };
     if (style) {
       const look = { ...style.look };
@@ -354,9 +403,23 @@
   async function tryOn(entry) {
     try {
       const text = await (await fetch(entry.file)).text();
-      choose(entry, readStyle(text));
+      const style = readStyle(text);
+      if (PRESENT) { $('present-error').textContent = ''; toPlayer({ type: 'style', version: 1, key: entry.key, name: style.name, text }); return; }
+      choose(entry, style);
       if (matchMedia('(max-width: 900px)').matches) document.querySelector('.stand').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    } catch (error) { alert(error.message || 'Не вдалося відкрити стиль.'); }
+    } catch (error) {
+      if (PRESENT) $('present-error').textContent = error.message || 'Не вдалося відкрити стиль.';
+      else alert(error.message || 'Не вдалося відкрити стиль.');
+    }
+  }
+  // The style the presentation's phone wears (the player says so once it has taken it).
+  function markChosen(key) {
+    document.querySelectorAll('.style-card').forEach(card => {
+      const on = card.dataset.key === key;
+      card.setAttribute('aria-current', String(on));
+      const label = card.querySelector('.card-actions .btn span');
+      if (label) label.textContent = on ? 'На телефоні' : 'На телефон';
+    });
   }
 
   function card(entry, { shot, mock }) {
@@ -368,7 +431,7 @@
     const thumb = document.createElement('button');
     thumb.type = 'button';
     thumb.className = 'thumb';
-    thumb.setAttribute('aria-label', 'Приміряти «' + entry.name + '»');
+    thumb.setAttribute('aria-label', (PRESENT ? 'На телефон: «' : 'Приміряти «') + entry.name + '»');
     if (shot) {
       const img = new Image();
       img.src = shot; img.alt = ''; img.loading = 'lazy'; img.width = 640; img.height = 1385;
@@ -406,9 +469,9 @@
     actions.className = 'card-actions';
     const tryButton = document.createElement('button');
     tryButton.type = 'button';
-    tryButton.className = 'btn ghost';
-    tryButton.innerHTML = '<svg aria-hidden="true"><use href="#i-eye"/></svg><span></span>';
-    tryButton.querySelector('span').textContent = 'Приміряти';
+    tryButton.className = PRESENT ? 'btn primary' : 'btn ghost';
+    tryButton.innerHTML = '<svg aria-hidden="true"><use href="' + (PRESENT ? '#i-send' : '#i-eye') + '"/></svg><span></span>';
+    tryButton.querySelector('span').textContent = PRESENT ? 'На телефон' : 'Приміряти';
     tryButton.addEventListener('click', () => tryOn(entry));
     const get = document.createElement('a');
     get.className = 'btn primary';
@@ -416,7 +479,7 @@
     get.setAttribute('download', '');
     get.innerHTML = '<svg aria-hidden="true"><use href="#i-down"/></svg><span></span>';
     get.querySelector('span').textContent = 'Завантажити';
-    actions.append(tryButton, get);
+    actions.append(...(PRESENT ? [tryButton] : [tryButton, get]));
     body.append(actions);
     article.append(thumb, body);
     return article;
@@ -431,7 +494,7 @@
   const SAFE_FILE = /^styles\/community\/[a-z0-9-]{1,80}\.json$/;
   const SAFE_PICTURE = /^styles\/community\/[a-z0-9-]{1,80}\.(?:webp|jpg|png)$/;
   const COLOR = /^#[0-9a-f]{6}$/i;
-  fetch('styles/community/index.json', { cache: 'no-cache' })
+  const communityReady = fetch('styles/community/index.json', { cache: 'no-cache' })
     .then(response => response.ok ? response.json() : { styles: [] })
     .catch(() => ({ styles: [] }))
     .then(index => {
@@ -453,7 +516,7 @@
       $('community-cards').append(...list.map(entry => card(entry, { mock: { colors: entry.swatches, picture: entry.picture } })));
       const wanted = location.hash.match(/^#community-([a-z0-9-]+)$/i);
       const hit = wanted && list.find(entry => entry.key === 'community-' + wanted[1]);
-      if (hit) { selectTab('community'); tryOn(hit); }
+      if (hit && !PRESENT) { selectTab('community'); tryOn(hit); }
     });
 
   // Tabs.
@@ -495,8 +558,49 @@
   drop.addEventListener('drop', event => showOwn(event.dataTransfer.files[0]));
 
   $('reset').addEventListener('click', () => showInPhone(current ? current.style : null));
+
+  // The presentation's panel tells where the presenter is (tab, scroll, pointer, taps), so the copy on the hall's
+  // screen can follow; that copy follows what the player sends.
+  function presentMode() {
+    let pointer = { x: 0, y: 0, on: false, down: false }, pending = 0, last = null;
+    const tabNow = () => TABS.find(name => $('tab-' + name).getAttribute('aria-selected') === 'true') || 'ready';
+    const report = () => {
+      if (!pending) pending = requestAnimationFrame(() => { pending = 0; toPlayer({ type: 'view', tab: tabNow(), scroll: Math.round(scrollY), pointer }); });
+    };
+    const at = (e, down) => { pointer = { x: Math.round(e.clientX), y: Math.round(e.clientY), on: true, down }; };
+    addEventListener('scroll', report, { passive: true });
+    TABS.forEach(name => $('tab-' + name).addEventListener('click', report));
+    addEventListener('pointermove', e => { at(e, e.buttons > 0); report(); }, { passive: true });
+    addEventListener('pointerdown', e => { at(e, true); toPlayer({ type: 'tap', x: pointer.x, y: pointer.y }); report(); });
+    addEventListener('pointerup', e => { at(e, false); report(); });
+    document.documentElement.addEventListener('pointerleave', () => { pointer = { ...pointer, on: false, down: false }; report(); });
+    // Escape closes the panel; a clicker's PageUp/PageDown and the show's M (sound) and B (black screen) still work the
+    // show while this page has the focus.
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape') { toPlayer({ type: 'close' }); return; }
+      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      if (['PageUp', 'PageDown', 'KeyM', 'KeyB', 'Period'].includes(e.code)) { e.preventDefault(); toPlayer({ type: 'key', key: e.key, code: e.code }); }
+    });
+    const apply = d => {
+      if (d.tab === 'ready' || d.tab === 'community') selectTab(d.tab);
+      if (typeof d.chosen === 'string') markChosen(d.chosen);
+      if (Number.isFinite(d.scroll)) scrollTo({ top: d.scroll, behavior: 'instant' });
+    };
+    // From the presentation: the window this frame is in, or (in the presenter's window) the show's main window that
+    // opened it and runs the player.
+    const fromPlayer = source => { if (source === parent) return true; try { return parent !== window && source === parent.opener; } catch { return false; } };
+    addEventListener('message', event => {
+      const d = event.data;
+      if (!fromPlayer(event.source) || !d || typeof d !== 'object' || d.source !== 'lifequest-player' || d.type !== 'follow') return;
+      last = { ...last, ...d };
+      apply(d);
+    });
+    communityReady.then(() => { if (last) apply(last); });
+    toPlayer({ type: 'ready', version: 1 });
+  }
+  if (PRESENT) presentMode();
   // A link from the main page can name a ready style (styles.html#sakura): the phone starts in it.
-  tryOn(ready.find(entry => '#' + entry.id === location.hash) || ready[0]);
+  else tryOn(ready.find(entry => '#' + entry.id === location.hash) || ready[0]);
 </script>
 </body>
 </html>
