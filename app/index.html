@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta name="lifequest-build" content="43056e583aec9c1c"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="lifequest-build" content="49494c3437ad70ec"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
   // The site's styles page shows LifeQuest wearing a style inside a phone frame (app/?demo). That copy keeps everything
   // in memory, starting from what the page hands it: it never reads or changes this browser's own LifeQuest.
@@ -5926,8 +5926,25 @@ html[data-anomaly="079"].anomaly-presence #world-background::before { opacity: .
   45% { transform: scale(1.45) rotate(6deg); filter: drop-shadow(0 0 8px var(--streak-warm)); }
   100% { transform: none; }
 }
-.reduce-motion .streak-flame, .reduce-motion .streak-chip .streak-flame { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .streak-flame, .streak-chip .streak-flame { animation: none !important; } }
+
+.streak-flame path { transform-box: fill-box; transform-origin: 50% 100%; }
+[data-state="lit"] > .streak-flame .flame-outer,
+[data-state="lit"] .streak-hero .streak-flame .flame-outer { animation: flame-dance 1.9s ease-in-out infinite; }
+[data-state="lit"] > .streak-flame .flame-inner,
+[data-state="lit"] .streak-hero .streak-flame .flame-inner { animation: flame-core 1.3s ease-in-out infinite; }
+@keyframes flame-dance {
+  0%, 100% { transform: none; }
+  22% { transform: scale(.95, 1.06) skewX(-4deg); }
+  48% { transform: scale(1.03, .96) skewX(2.5deg); }
+  74% { transform: scale(.97, 1.04) skewX(-1.5deg); }
+}
+@keyframes flame-core {
+  0%, 100% { transform: none; opacity: 1; }
+  35% { transform: scale(.84, 1.12); opacity: .78; }
+  68% { transform: scale(1.07, .9); opacity: 1; }
+}
+.reduce-motion .streak-flame, .reduce-motion .streak-chip .streak-flame, .reduce-motion .streak-flame path { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .streak-flame, .streak-chip .streak-flame, .streak-flame path { animation: none !important; } }
 
 
 @media (max-width: 400px) {
@@ -6724,7 +6741,6 @@ const PHRASES = [
 ["Team Lead", "Team Lead", "团队负责人"],
 ["Мельник Богдан", "Bohdan Melnyk", "Bohdan Melnyk"],
 ["QA Lead", "QA Lead", "测试负责人"],
-["Приліпко Роман", "Roman Prylipko", "Roman Prylipko"],
 ["UI/UX Designer", "UI/UX Designer", "UI/UX 设计师"],
 ["До налаштувань", "To settings", "返回设置"],
 ["УНІВЕРСИТЕТСЬКИЙ ПРОЄКТ", "UNIVERSITY PROJECT", "大学项目"],
@@ -6955,7 +6971,7 @@ const PHRASES = [
 ["Орбіти, орнаменти, світлячки та ефекти екрана.", "Orbits, ornaments, fireflies and screen effects.", "轨道、纹饰、萤火虫和屏幕特效。"],
 ["Власні фони", "Own backgrounds", "自定义背景"],
 ["Додати фото чи відео", "Add a photo or video", "添加照片或视频"],
-["Фото, GIF, анімований WebP або коротке відео MP4/WebM до 20 МБ — фон оживе. З «Менше анімації» показується перший кадр.", "Photo, GIF, animated WebP or a short MP4/WebM video up to 20 MB — the background comes alive. With “Less animation” the first frame is shown.", "照片、GIF、动态 WebP 或 20 MB 以内的 MP4/WebM 短视频 — 让背景动起来。开启“减少动画”时显示第一帧。"],
+["Фото, GIF, анімований WebP або відео MP4/WebM до 100 МБ — фон оживе. З «Менше анімації» показується перший кадр.", "Photo, GIF, animated WebP or an MP4/WebM video up to 100 MB — the background comes alive. With “Less animation” the first frame is shown.", "照片、GIF、动态 WebP 或 100 MB 以内的 MP4/WebM 视频 — 让背景动起来。开启“减少动画”时显示第一帧。"],
 ["Масштаб фото", "Photo scale", "照片缩放"],
 ["Заповнити", "Fill", "填满"],
 ["Усе фото", "Whole photo", "完整照片"],
@@ -9291,8 +9307,8 @@ async function resizePhoto(file, maxEdge, quality) {
   }
 }
 
-const VIDEO_LIMIT = 20 * 1024 * 1024;
-const ANIMATION_LIMIT = 10 * 1024 * 1024;
+const VIDEO_LIMIT = 100 * 1024 * 1024;
+const ANIMATION_LIMIT = 100 * 1024 * 1024;
 const megabytes = bytes => Math.round(bytes / 1024 / 1024);
 
 class BackgroundError extends Error {}
@@ -9764,7 +9780,7 @@ const STAT_META = [
 ];
 
 const SAVE_VERSION = 2;
-const MAX_GROUPS = 12;
+const MAX_GROUPS = 20;
 const MAX_GROUP_NAME = 32;
 const STAT_MILESTONES = [100, 1000, 10000, 100000, 1000000];
 const MAX_STAT = STAT_MILESTONES.at(-1);
@@ -10617,7 +10633,7 @@ function openAppearanceEditor({ getSettings, saveAppearance, previewAppearance, 
             <input type="file" id="background-file" accept="image/*,video/mp4,video/webm" multiple hidden>
             <button type="button" class="secondary-button" id="upload-background">Додати фото чи відео</button>
           </div>
-          <p class="form-note">Фото, GIF, анімований WebP або коротке відео MP4/WebM до 20 МБ — фон оживе. З «Менше анімації» показується перший кадр.</p>
+          <p class="form-note">Фото, GIF, анімований WebP або відео MP4/WebM до 100 МБ — фон оживе. З «Менше анімації» показується перший кадр.</p>
           <div class="background-gallery" id="background-gallery" role="group" aria-label="Збережені фони" hidden></div>
           <div class="background-photo-settings" id="background-photo-settings" hidden>
             <div class="appearance-controls">
@@ -11381,9 +11397,10 @@ function sectorMap(groups) {
     <circle cx="85" cy="48" r="8" class="sector-core"/><circle cx="85" cy="48" r="3" class="sector-core-light"/>
     ${groups.map((group, index) => {
       const [dx, dy] = radarOffset(radarAngle(index, groups.length), 56);
+      const crowded = groups.length > 12;  // up to twenty sectors: smaller dots keep them apart
       return `<g data-sector-dot="${group.id}" style="--sector-color:${group.color}">
-        <circle class="sector-halo" cx="${(85 + dx).toFixed(2)}" cy="${(48 + dy * .55).toFixed(2)}" r="8"/>
-        <circle class="sector-dot" cx="${(85 + dx).toFixed(2)}" cy="${(48 + dy * .55).toFixed(2)}" r="4"/>
+        <circle class="sector-halo" cx="${(85 + dx).toFixed(2)}" cy="${(48 + dy * .55).toFixed(2)}" r="${crowded ? 6 : 8}"/>
+        <circle class="sector-dot" cx="${(85 + dx).toFixed(2)}" cy="${(48 + dy * .55).toFixed(2)}" r="${crowded ? 3 : 4}"/>
       </g>`;
     }).join('')}
   </svg>`;
@@ -17434,7 +17451,8 @@ const { normalizeRadarScale, radarScaleOptions } = __lifequestModules["radar-sca
 
 
 
-const COLORS = ['#fa9274', '#9e93ff', '#f5c775', '#73cfae', '#eb95c1', '#7fb8ef', '#56cde4', '#f196dc', '#93ce77', '#f9a95d', '#8b9bff', '#c2a67e'];
+const COLORS = ['#fa9274', '#9e93ff', '#f5c775', '#73cfae', '#eb95c1', '#7fb8ef', '#56cde4', '#f196dc', '#93ce77', '#f9a95d', '#8b9bff', '#c2a67e',
+  '#e77f7f', '#c79bf2', '#b8d86b', '#5fb3a1', '#ffb4a2', '#6aa0e0', '#d9c25c', '#a7b1c2'];
 const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
@@ -18975,10 +18993,9 @@ function openProjectInfo() {
     <h3 class="project-team-heading">Розробники</h3>
     <ul class="project-team">
       <li><strong>Капарник Андрій</strong><span>Software Engineer</span></li>
-      <li><strong>Галіца Сергій</strong><span>Software Engineer</span></li>
+      <li><strong>Галіца Сергій</strong><span>UI/UX Designer</span></li>
       <li><strong>Пронишин Маркіян</strong><span>Team Lead</span></li>
       <li><strong>Мельник Богдан</strong><span>QA Lead</span></li>
-      <li><strong>Приліпко Роман</strong><span>UI/UX Designer</span></li>
     </ul>
     <h3 class="project-team-heading">Ліцензії</h3>
     <p class="form-note">Шрифти DejaVu, IBM Plex Mono і PT Serif — за їхніми вільними ліцензіями.</p>
