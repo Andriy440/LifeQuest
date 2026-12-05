@@ -1,7 +1,7 @@
 {
   "name": "LifeQuest Lite — прокачуй своє життя",
   "short_name": "LifeQuest Lite",
-  "description": "Легка версія LifeQuest: квести, досвід і рівні в Класиці зі стилями — для старших і слабших пристроїв.",
+  "description": "Легка версія LifeQuest: квести, досвід і рівні в Класиці зі стилями.",
   "lang": "uk",
   "start_url": "./",
   "scope": "./",

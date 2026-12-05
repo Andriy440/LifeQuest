@@ -177,6 +177,9 @@
   .present .present-head h2 span { background: linear-gradient(100deg, var(--gold) 10%, var(--pink) 60%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .present .present-head .error { color: #ffb4a2; font-size: 14px; }
   .present .present-head .error:empty { display: none; }
+  .present .present-home { justify-self: start; display: inline-flex; align-items: center; min-height: 38px; margin-bottom: 10px; padding: 0 15px; border-radius: 12px;
+    background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px var(--line2); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .present .present-home:hover { background: rgba(255, 255, 255, .13); }
   .present .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .present .thumb { height: 196px; }
   .present .card-body { gap: 6px; padding: 12px 14px 14px; }
@@ -227,7 +230,7 @@
     </div>
 
     <div>
-      <div class="present-head"><p class="kicker">Стилі для Класики</p><h2>Обери стиль — <span>і він уже в телефоні</span></h2><p class="error" id="present-error" role="status"></p></div>
+      <div class="present-head"><a class="present-home" href="./?present">← Увесь сайт</a><p class="kicker">Стилі для Класики</p><h2>Обери стиль — <span>і він уже в телефоні</span></h2><p class="error" id="present-error" role="status"></p></div>
       <div class="tabs" role="tablist" aria-label="Стилі">
         <button type="button" class="tab" role="tab" id="tab-ready" aria-controls="pane-ready" aria-selected="true">Готові <em id="count-ready">8</em></button>
         <button type="button" class="tab" role="tab" id="tab-community" aria-controls="pane-community" aria-selected="false">Від спільноти <em id="count-community">0</em></button>
@@ -565,7 +568,7 @@
     let pointer = { x: 0, y: 0, on: false, down: false }, pending = 0, last = null;
     const tabNow = () => TABS.find(name => $('tab-' + name).getAttribute('aria-selected') === 'true') || 'ready';
     const report = () => {
-      if (!pending) pending = requestAnimationFrame(() => { pending = 0; toPlayer({ type: 'view', tab: tabNow(), scroll: Math.round(scrollY), pointer }); });
+      if (!pending) pending = requestAnimationFrame(() => { pending = 0; toPlayer({ type: 'view', page: 'styles', tab: tabNow(), scroll: Math.round(scrollY), pointer }); });
     };
     const at = (e, down) => { pointer = { x: Math.round(e.clientX), y: Math.round(e.clientY), on: true, down }; };
     addEventListener('scroll', report, { passive: true });
@@ -596,7 +599,7 @@
       apply(d);
     });
     communityReady.then(() => { if (last) apply(last); });
-    toPlayer({ type: 'ready', version: 1 });
+    toPlayer({ type: 'ready', version: 1, page: 'styles' });
   }
   if (PRESENT) presentMode();
   // A link from the main page can name a ready style (styles.html#sakura): the phone starts in it.

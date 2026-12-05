@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if (/[?&]present(?:[=&]|$)/.test(location.search)) document.documentElement.classList.add('present');</script>
 <title>LifeQuest — прокачуй своє життя</title>
 <meta name="description" content="LifeQuest перетворює щоденні справи на квести: досвід, рівні, звання й шість світів. Для Android, iPhone і в браузері. Безкоштовно, без реклами, без інтернету.">
 <meta name="theme-color" content="#070a14">
@@ -29,6 +30,14 @@
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  /* In the presentation (index.html?present): the hall's copy follows the scroll, so no gliding; and a note says where
+     a link that would leave the panel goes. */
+  html.present { scroll-behavior: auto; }
+  .present-note { position: fixed; left: 50%; bottom: 24px; z-index: 90; width: max-content; max-width: min(560px, calc(100% - 32px)); margin: 0; padding: 12px 18px;
+    border-radius: 14px; background: rgba(14, 20, 36, .96); color: var(--ink); font-size: 15px; line-height: 1.4; text-align: center;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .16); opacity: 0; transform: translate(-50%, 12px);
+    pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+  .present-note.on { opacity: 1; transform: translate(-50%, 0); }
   html, body { background: var(--bg); color: var(--ink); font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif; }
   body { min-height: 100dvh; overflow-x: hidden; line-height: 1.5; }
   img { display: block; max-width: 100%; height: auto; }
@@ -525,7 +534,7 @@
           <a class="btn store" id="get-ios" href="./app/" data-phone="ios"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>Встановити на</small><b>iPhone</b></span></a>
         </div>
         <div class="lite-strip" id="lite-strip">
-          <p><svg aria-hidden="true"><use href="#i-feather"/></svg><span><b>LifeQuest Lite</b> — для старших і слабших телефонів</span></p>
+          <p><svg aria-hidden="true"><use href="#i-feather"/></svg><span><b>LifeQuest Lite</b></span></p>
           <div class="lite-go" id="lite-go">
             <a class="btn ghost" id="lite-android" href="https://github.com/Andriy440/LifeQuest/releases/latest" aria-label="Завантажити LifeQuest Lite для Android"><svg aria-hidden="true"><use href="#i-down"/></svg>Android</a>
             <a class="btn ghost" id="lite-ios" href="./lite/" aria-label="LifeQuest Lite на iPhone"><svg aria-hidden="true"><use href="#i-phone"/></svg>iPhone</a>
@@ -605,7 +614,7 @@
       </div>
       <div class="web-go rise">
         <a class="btn primary" href="./app/"><svg aria-hidden="true"><use href="#i-browser"/></svg>Відкрити LifeQuest у браузері</a>
-        <p class="meta">Chrome, Edge, Firefox чи Safari — на Windows, macOS, Linux і Chromebook. Для слабших пристроїв є <a class="text-link" href="./lite/">LifeQuest Lite</a>.</p>
+        <p class="meta">Chrome, Edge, Firefox чи Safari — на Windows, macOS, Linux і Chromebook. Є й легка версія — <a class="text-link" href="./lite/">LifeQuest Lite</a>.</p>
       </div>
     </section>
 
@@ -757,14 +766,13 @@
           <h3><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>Android<span class="tag">Твій пристрій</span></h3>
           <a class="btn primary" id="apk" href="https://github.com/Andriy440/LifeQuest/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="apk-text">Завантажити</span></a>
           <a class="btn ghost lite" id="apk-lite" href="https://github.com/Andriy440/LifeQuest/releases/latest"><svg aria-hidden="true"><use href="#i-feather"/></svg><span id="apk-lite-text">Завантажити Lite</span></a>
-          <p class="meta"><span id="apk-meta">Lite — для старших і слабших телефонів</span></p>
           <ol class="steps"><li>Відкрий завантажений файл.</li><li>Дозволь встановлення, якщо телефон запитає.</li><li>Далі оновлення приходять просто в застосунок.</li></ol>
         </article>
         <article class="card rise" id="card-ios" style="--tone:#8fb0ff">
           <h3><span class="ico"><svg aria-hidden="true"><use href="#i-tablet"/></svg></span>iPhone та iPad<span class="tag">Твій пристрій</span></h3>
           <a class="btn primary" href="./app/"><svg aria-hidden="true"><use href="#i-phone"/></svg>Відкрити LifeQuest</a>
           <a class="btn ghost lite" id="ios-lite" href="./lite/"><svg aria-hidden="true"><use href="#i-feather"/></svg>Відкрити LifeQuest Lite</a>
-          <p class="meta">Без App Store — просто з Safari. Lite — для старших iPhone.</p>
+          <p class="meta">Без App Store — просто з Safari</p>
           <ol class="steps"><li>Відкрий цю сторінку в <b>Safari</b> і натисни «Відкрити LifeQuest» або «LifeQuest Lite».</li><li>Натисни <b>«Поділитися»</b> внизу екрана.</li><li>Обери <b>«На початковий екран»</b> → «Додати».</li></ol>
         </article>
         <article class="card rise" id="card-desktop" style="--tone:#ffd23f">
@@ -796,7 +804,7 @@
         <details class="rise"><summary>Можна без встановлення?</summary><p>Так. Відкрий LifeQuest у браузері — на комп’ютері, планшеті чи телефоні. Усе працює так само, а квести зберігаються в цьому браузері.</p></details>
         <details class="rise"><summary>Як відкрити стиль із сайту?</summary><p>Завантаж файл стилю, відкрий LifeQuest → Налаштування → Вигляд і теми → Класика й натисни «Відкрити з файлу». Стиль вдягнеться одразу, а кнопка «Повернути попередній вигляд» скасує його.</p></details>
         <details class="rise"><summary>На яких пристроях працює?</summary><p>На Android 8.0 і новіших, на iPhone та iPad з iOS 16.4 і новішими, а на комп’ютері — у будь-якому сучасному браузері.</p></details>
-        <details class="rise"><summary>Чим відрізняється LifeQuest Lite?</summary><p>Це легка версія для старших і слабших телефонів: тільки Класика зі стилями, без музики й живих фонів. На Android це окремий файл — менше мегабайта, на iPhone й комп’ютері — <a class="text-link" href="./lite/">LifeQuest Lite у браузері</a>. Lite ставиться поруч із повною версією й має власний прогрес.</p></details>
+        <details class="rise"><summary>Чим відрізняється LifeQuest Lite?</summary><p>Це легка версія: тільки Класика зі стилями, без музики й живих фонів. На Android це окремий файл — менше мегабайта, на iPhone й комп’ютері — <a class="text-link" href="./lite/">LifeQuest Lite у браузері</a>. Lite ставиться поруч із повною версією й має власний прогрес.</p></details>
       </div>
     </section>
   </div>
@@ -856,7 +864,7 @@
       other: 'Легка версія — LifeQuest Lite',
     },
     'ios-lite': {
-      title: 'LifeQuest Lite на iPhone', lead: 'Легка версія для старших iPhone: Класика зі стилями, без музики й живих фонів. Так само з Safari на головний екран — і зі своїм прогресом.',
+      title: 'LifeQuest Lite на iPhone', lead: 'Легка версія: Класика зі стилями, без музики й живих фонів. Так само з Safari на головний екран — і зі своїм прогресом.',
       qr: 'Наведи камеру iPhone на код — сторінка відкриється там, а в ній кнопка Lite.',
       steps: ['Відкрий LifeQuest Lite у <b>Safari</b>.', 'Натисни <b>«Поділитися»</b> внизу екрана.', 'Обери <b>«На початковий екран»</b> → «Додати».'],
       go: 'Відкрити LifeQuest Lite', href: './lite/',
@@ -869,7 +877,7 @@
       other: 'Легка версія — Lite',
     },
     'android-lite': {
-      title: 'LifeQuest Lite на Android', lead: 'Легка версія для старших і слабших телефонів — файл менше мегабайта. Ставиться поруч із повною.',
+      title: 'LifeQuest Lite на Android', lead: 'Легка версія — файл менше мегабайта. Ставиться поруч із повною.',
       qr: 'Наведи камеру телефона на код — сторінка відкриється там, а в ній кнопка Lite.',
       steps: ['Відкрий завантажений файл.', 'Дозволь встановлення, якщо телефон запитає.', 'Далі оновлення приходять просто в застосунок.'],
       go: 'Завантажити Lite тут', href: null,
@@ -1247,6 +1255,144 @@
     }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     new Set(rising.map(el => el.closest('.worlds, .shots') || el)).forEach(target => seen.observe(target));
   } else rising.forEach(settle);
+</script>
+<script>
+  // In the presentation (index.html?present) the whole site sits in a panel beside the live demo's phone: on the
+  // presenter's screen and, as a copy that follows it, on the hall's. The site's pages stay in the panel (the styles
+  // page in its presentation mode too); a ready style picked here also goes on the presentation's phone; and a link
+  // that would leave the panel (the app, a download, GitHub) says where that is instead. The panel tells the
+  // presentation where the presenter is (page, scroll, pointer, taps and clicks) and the copy repeats it. Only the
+  // presenter's copy makes sound, and none while the presentation is muted.
+  (() => {
+    if (!document.documentElement.classList.contains('present')) return;
+    const toPlayer = message => { try { parent.postMessage({ source: 'lifequest-site', ...message }, '*'); } catch { /* alone */ } };
+
+    let quiet = false;
+    const switches = new Set();
+    const Real = window.AudioContext || window.webkitAudioContext;
+    if (Real) {
+      class Switched extends Real {
+        constructor(...args) {
+          super(...args);
+          this.lqSwitch = super.createGain();
+          this.lqSwitch.gain.value = quiet ? 0 : 1;
+          this.lqSwitch.connect(super.destination);
+          switches.add(this.lqSwitch);
+        }
+        get destination() { return this.lqSwitch; }
+      }
+      window.AudioContext = Switched;
+      if (window.webkitAudioContext) window.webkitAudioContext = Switched;
+    }
+    const setQuiet = on => { quiet = !!on; switches.forEach(gain => { gain.gain.value = quiet ? 0 : 1; }); };
+
+    const note = document.createElement('p');
+    note.className = 'present-note';
+    note.setAttribute('role', 'status');
+    document.body.append(note);
+    let noteT = 0;
+    const say = text => { note.textContent = text; note.classList.add('on'); clearTimeout(noteT); noteT = setTimeout(() => note.classList.remove('on'), 3000); };
+
+    // Where a link goes: this page, the styles page, the app, a file, or away from the site.
+    const home = new URL('./', location.href);
+    function where(a) {
+      let url;
+      try { url = new URL(a.getAttribute('href') || '', location.href); } catch { return 'away'; }
+      if (a.hasAttribute('download')) return 'file';
+      if (url.origin !== home.origin || !url.pathname.startsWith(home.pathname)) return 'away';
+      const rest = url.pathname.slice(home.pathname.length);
+      if (rest === '' || rest === 'index.html') return 'here';
+      if (rest === 'styles.html') return 'styles';
+      if (/^(app|lite)\//.test(rest)) return 'app';
+      return 'file';
+    }
+    // A click, as a path the copy can find: from the nearest element with an id.
+    const ACTIVE = 'a[href], button, summary, label, input, select, textarea, [role="button"], [role="tab"], dialog';
+    function pathOf(el) {
+      const parts = [];
+      for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+        if (n.id) { parts.unshift('#' + CSS.escape(n.id)); break; }
+        let i = 1;
+        for (let s = n.previousElementSibling; s; s = s.previousElementSibling) if (s.tagName === n.tagName) i++;
+        parts.unshift(n.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+      }
+      return parts.join(' > ');
+    }
+    let echo = false;  // a click the copy repeats from the presenter's
+    document.addEventListener('click', event => {
+      const el = event.target.closest(ACTIVE);
+      if (!el) return;
+      if (!echo) toPlayer({ type: 'act', path: pathOf(el) });
+      // What the site does with a link itself (a sheet with a code, say) stays as it is; the rest stays in the panel.
+      const a = event.target.closest('a[href]');
+      if (!a || event.defaultPrevented) return;
+      const to = where(a);
+      if (to === 'here') return;
+      event.preventDefault();
+      // Another page: the presenter's copy goes there, and the presentation takes the hall's copy along.
+      if (to === 'styles') { if (!echo) location.href = './styles.html?present'; }
+      else if (to === 'app') say('LifeQuest наживо — у телефоні поруч.');
+      else if (to === 'file') say('Файли й завантаження — з телефона: наведіть камеру на QR-код на слайді.');
+      else say('Це відкривається поза презентацією: QR-код на слайді веде на сайт і GitHub.');
+    });
+
+    // A ready style picked here goes on the presentation's phone too (the presentation checks the file again).
+    document.querySelectorAll('.style-pick').forEach(pick => pick.addEventListener('click', async () => {
+      if (echo) return;
+      const id = pick.dataset.style;
+      try {
+        const text = await (await fetch('styles/lifequest-style-' + id + '.json')).text();
+        toPlayer({ type: 'style', version: 1, key: 'ready-' + id, name: (pick.querySelector('strong') || pick).textContent.trim(), text });
+      } catch { say('Не вдалося відкрити стиль.'); }
+    }));
+
+    let pointer = { x: 0, y: 0, on: false, down: false }, pending = 0;
+    const report = () => {
+      if (!pending) pending = requestAnimationFrame(() => { pending = 0; toPlayer({ type: 'view', page: 'index', scroll: Math.round(scrollY), pointer }); });
+    };
+    const at = (e, down) => { pointer = { x: Math.round(e.clientX), y: Math.round(e.clientY), on: true, down }; };
+    addEventListener('scroll', report, { passive: true });
+    addEventListener('pointermove', e => { at(e, e.buttons > 0); report(); }, { passive: true });
+    addEventListener('pointerdown', e => { at(e, true); toPlayer({ type: 'tap', x: pointer.x, y: pointer.y }); report(); });
+    addEventListener('pointerup', e => { at(e, false); report(); });
+    document.documentElement.addEventListener('pointerleave', () => { pointer = { ...pointer, on: false, down: false }; report(); });
+    // Escape closes an open sheet first, then the panel; a clicker's PageUp/PageDown and the show's M (sound) and
+    // B (black screen) still work the show while this page has the focus.
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        const open = document.querySelector('dialog[open]');
+        if (open) { const x = open.querySelector('#sheet-close'); if (x) x.click(); else open.close(); return; }
+        toPlayer({ type: 'close' });
+        return;
+      }
+      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      if (['PageUp', 'PageDown', 'KeyM', 'KeyB', 'Period'].includes(e.code)) { e.preventDefault(); toPlayer({ type: 'key', key: e.key, code: e.code }); }
+    });
+
+    // From the presentation: the window this frame is in, or (in the presenter's window) the show's main window that
+    // opened it and runs the player.
+    const fromPlayer = source => { if (source === parent) return true; try { return parent !== window && source === parent.opener; } catch { return false; } };
+    let chosen = null;
+    addEventListener('message', event => {
+      const d = event.data;
+      if (!fromPlayer(event.source) || !d || typeof d !== 'object' || d.source !== 'lifequest-player') return;
+      if (d.type === 'role') { setQuiet(!d.lead || d.muted === true); return; }
+      if (d.type !== 'follow') return;
+      if (typeof d.act === 'string') {
+        let el = null;
+        try { el = document.querySelector(d.act); } catch { /* not a path */ }
+        if (el) { echo = true; try { el.click(); } finally { echo = false; } }
+      }
+      if (Number.isFinite(d.scroll)) scrollTo({ top: d.scroll, behavior: 'instant' });
+      if (typeof d.chosen === 'string') {
+        const pick = d.chosen.startsWith('ready-') && document.querySelector('.style-pick[data-style="' + CSS.escape(d.chosen.slice(6)) + '"] strong');
+        if (chosen !== null && d.chosen !== chosen && pick) say('«' + pick.textContent.trim() + '» — уже на телефоні поруч.');
+        chosen = d.chosen;
+      }
+    });
+    toPlayer({ type: 'ready', version: 1, page: 'index' });
+  })();
 </script>
 </body>
 </html>
