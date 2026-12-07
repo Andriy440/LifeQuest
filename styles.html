@@ -360,15 +360,45 @@
     return move(state);
   }
   let demoData = null;
+  // What the phone's copy of LifeQuest can show. It takes its picture through one CSS value, and browsers drop a value
+  // longer than 2 MiB: a still picture goes in as it is, or made smaller when it is too big. A moving one (GIF, video)
+  // the copy cannot keep, so it wears the site's small animated copy of it (the card's picture), when the style has one.
+  const STILL = /^data:image\/(webp|jpeg|png);/;
+  const SHOWN = /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/;
+  const FITS = 2000000;
+  const dataUrl = url => fetch(url).then(response => response.ok ? response.blob() : Promise.reject(new Error(String(response.status))))
+    .then(blob => new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(reader.error); reader.readAsDataURL(blob); }));
+  async function smaller(data) {
+    const img = new Image();
+    img.src = data;
+    await img.decode();
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * k));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * k));
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    for (const [type, quality] of [['image/webp', .85], ['image/webp', .7], ['image/jpeg', .8], ['image/jpeg', .6]]) {
+      const out = canvas.toDataURL(type, quality);
+      if (out.length < FITS && SHOWN.test(out)) return out;
+    }
+    return null;
+  }
+  async function shownPicture(style, entry) {
+    if (!style.picture) return null;
+    if (STILL.test(style.picture.data)) return style.picture.data.length < FITS ? style.picture.data : smaller(style.picture.data).catch(() => null);
+    if (!entry || !entry.picture) return null;
+    const data = await dataUrl(entry.picture).catch(() => null);
+    return data && data.length < FITS && SHOWN.test(data) ? data : null;
+  }
   function wear(style) {
     const state = freshDemo(structuredClone(SEED));
     const data = { 'lifequest-onboarding-v1': '1', 'lifequest-language': 'uk', 'lifequest-install-hint': 'closed' };
     if (style) {
       const look = { ...style.look };
-      const still = style.picture && /^data:image\/(webp|jpeg|png);/.test(style.picture.data);
-      if (look.background === 'image' && still) {
+      const shown = style.shown || null;
+      if (look.background === 'image' && shown) {
         look.backgroundId = 'demo-picture';
-        data['lifequest-background-photos-v1'] = JSON.stringify([{ id: 'demo-picture', name: style.name, data: style.picture.data, addedAt: 1 }]);
+        data['lifequest-background-photos-v1'] = JSON.stringify([{ id: 'demo-picture', name: style.name, data: shown, addedAt: 1 }]);
       } else if (look.background === 'image') look.background = 'theme';
       state.settings = { ...state.settings, theme: 'classic', colorMode: style.colorMode, themeProfiles: { ...(state.settings.themeProfiles || {}), classic: look } };
     }
@@ -407,7 +437,13 @@
     try {
       const text = await (await fetch(entry.file)).text();
       const style = readStyle(text);
-      if (PRESENT) { $('present-error').textContent = ''; toPlayer({ type: 'style', version: 1, key: entry.key, name: style.name, text }); return; }
+      style.shown = await shownPicture(style, entry);
+      if (PRESENT) {
+        $('present-error').textContent = '';
+        const preview = style.shown && style.shown !== style.picture.data ? { preview: style.shown } : {};
+        toPlayer({ type: 'style', version: 1, key: entry.key, name: style.name, text, ...preview });
+        return;
+      }
       choose(entry, style);
       if (matchMedia('(max-width: 900px)').matches) document.querySelector('.stand').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     } catch (error) {
@@ -541,13 +577,14 @@
     $('own-actions').hidden = true;
     if (!file) return;
     if (file.size > 12 * 1024 * 1024) { message.className = 'error'; message.textContent = 'Файл завеликий для стилю.'; return; }
-    file.text().then(text => {
+    file.text().then(async text => {
       const style = readStyle(text);
+      style.shown = await shownPicture(style, null);
       message.className = '';
       message.textContent = 'Стиль «' + style.name + '» прочитано — він уже в телефоні.';
       const rows = [['Режим', style.colorMode === 'dark' ? 'темний' : style.colorMode === 'light' ? 'світлий' : 'як у теми'],
         ['Фон', style.picture ? (style.picture.kind === 'video' ? 'відео' : style.picture.kind === 'animated' ? 'анімація' : 'картинка') + ' · ' + Math.max(1, Math.round(style.picture.bytes / 1024)) + ' КБ' : 'без картинки']];
-      if (style.picture && !/^data:image\/(webp|jpeg|png);/.test(style.picture.data)) rows.push(['У телефоні', 'анімований фон видно в застосунку']);
+      if (style.picture && !STILL.test(style.picture.data)) rows.push(['У телефоні', 'анімований фон видно в застосунку']);
       for (const [term, value] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = term; dd.textContent = value; details.append(dt, dd); }
       $('own-send').href = 'https://github.com/Andriy440/LifeQuest/issues/new?template=style.yml&title=' + encodeURIComponent('Стиль: ' + style.name) + '&name=' + encodeURIComponent(style.name);
       $('own-actions').hidden = false;
