@@ -96,9 +96,11 @@
   .store b { font-size: 20px; font-weight: 700; letter-spacing: .2px; }
   .store.mine { color: #1a1205; background: linear-gradient(135deg, var(--gold), var(--gold2)); box-shadow: 0 12px 32px #ffb64838, inset 0 1px 0 #fff6; }
   .store.mine small { opacity: .8; }
-  .store.web { grid-column: 1 / -1; }
-  .store .go { width: 20px; height: 20px; margin-left: auto; opacity: .7; transition: translate .2s ease; }
-  .store:hover .go { translate: 3px 0; }
+  .store.web { min-width: 0; gap: 10px; padding: 10px 14px; }
+  .store.web b { font-size: 17px; line-height: 1.16; }
+  .store.web svg { width: 22px; height: 22px; }
+  .store.web-lite { color: #d9fde6; background: rgba(145, 245, 182, .12); box-shadow: inset 0 0 0 1px rgba(145, 245, 182, .45); }
+  .store.web-lite:hover { background: rgba(145, 245, 182, .2); }
 
   /* Hero */
   .hero { display: grid; grid-template-columns: 1.02fr 1fr; gap: 40px; align-items: center; padding: 64px 0 36px; }
@@ -184,6 +186,7 @@
   }
   @media (max-width: 520px) {
     .cta { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .store.web { grid-column: 1 / -1; }
     .store { gap: 10px; min-height: 60px; padding: 0 12px; }
     .store svg { width: 24px; height: 24px; }
     .store b { font-size: 18px; }
@@ -282,7 +285,8 @@
   .web-point { padding: 24px; border-radius: 22px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
   .web-point h3 { margin-top: 14px; font-size: 18px; }
   .web-point p { margin-top: 6px; color: var(--muted); font-size: 15px; }
-  .web-go { display: grid; justify-items: center; gap: 12px; margin-top: 30px; text-align: center; }
+  .web-go { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 30px; text-align: center; }
+  .web-go .meta { flex-basis: 100%; }
   @media (max-width: 980px) { .web-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) {
     .browser { border-radius: 18px; }
@@ -538,18 +542,19 @@
   <div class="wrap">
     <section class="hero">
       <div>
-        <a class="pill" href="#streak"><b>3.0.2</b><svg class="pill-flame" aria-hidden="true"><use href="#i-flame"/></svg>Серія днів і терміни квестів →</a>
+        <a class="pill" href="#streak"><b id="site-version">3.0.4</b><svg class="pill-flame" aria-hidden="true"><use href="#i-flame"/></svg>Серія днів і терміни квестів →</a>
         <h1>Твоє життя&nbsp;— це <span class="glow">гра</span></h1>
         <p class="lead">LifeQuest перетворює щоденні справи на квести. Виконуй, отримуй досвід, підвищуй рівень і прокачуй шість характеристик — у світі, який обереш сам.</p>
         <div class="cta" id="cta">
-          <a class="btn store web" id="get-web" href="./app/"><svg aria-hidden="true"><use href="#i-browser"/></svg><span><small>Одразу, без встановлення</small><b>Відкрити в браузері</b></span><svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn store" id="get-android" href="https://github.com/Andriy440/LifeQuest/releases/latest" data-phone="android"><svg aria-hidden="true"><use href="#i-down"/></svg><span><small>Завантажити для</small><b>Android</b></span></a>
+          <a class="btn store web" id="get-web" href="./app/"><svg aria-hidden="true"><use href="#i-browser"/></svg><span><small>Повна версія · 6 світів</small><b>Відкрити в браузері</b></span></a>
+          <a class="btn store web web-lite" id="get-web-lite" href="./lite/"><svg aria-hidden="true"><use href="#i-feather"/></svg><span><small>Класика без музики</small><b>Відкрити Lite у браузері</b></span></a>
+          <a class="btn store" id="get-android" href="./downloads/LifeQuest-3.0.4.apk" data-phone="android"><svg aria-hidden="true"><use href="#i-down"/></svg><span><small>Завантажити для</small><b>Android</b></span></a>
           <a class="btn store" id="get-ios" href="./app/" data-phone="ios"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>Встановити на</small><b>iPhone</b></span></a>
         </div>
         <div class="lite-strip" id="lite-strip">
           <p><svg aria-hidden="true"><use href="#i-feather"/></svg><span><b>LifeQuest Lite</b></span></p>
           <div class="lite-go" id="lite-go">
-            <a class="btn ghost" id="lite-android" href="https://github.com/Andriy440/LifeQuest/releases/latest" aria-label="Завантажити LifeQuest Lite для Android"><svg aria-hidden="true"><use href="#i-down"/></svg>Android</a>
+            <a class="btn ghost" id="lite-android" href="./downloads/LifeQuest-Lite-3.0.4.apk" aria-label="Завантажити LifeQuest Lite для Android"><svg aria-hidden="true"><use href="#i-down"/></svg>Android</a>
             <a class="btn ghost" id="lite-ios" href="./lite/" aria-label="LifeQuest Lite на iPhone"><svg aria-hidden="true"><use href="#i-phone"/></svg>iPhone</a>
           </div>
         </div>
@@ -648,7 +653,8 @@
       </div>
       <div class="web-go rise">
         <a class="btn primary" href="./app/"><svg aria-hidden="true"><use href="#i-browser"/></svg>Відкрити LifeQuest у браузері</a>
-        <p class="meta">Chrome, Edge, Firefox чи Safari — на Windows, macOS, Linux і Chromebook. Є й легка версія — <a class="text-link" href="./lite/">LifeQuest Lite</a>.</p>
+        <a class="btn ghost" href="./lite/"><svg aria-hidden="true"><use href="#i-feather"/></svg>Відкрити Lite у браузері</a>
+        <p class="meta">Chrome, Edge, Firefox чи Safari — на Windows, macOS, Linux і Chromebook.</p>
       </div>
     </section>
 
@@ -814,13 +820,13 @@
       <div class="head center rise">
         <p class="kicker">Завантажити</p>
         <h2>Почни свою пригоду</h2>
-        <p id="release-line">Версія 3.0.2 · безкоштовно, без реклами, без реєстрації.</p>
+        <p id="release-line">Версія 3.0.4 · безкоштовно, без реклами, без реєстрації.</p>
       </div>
       <div class="get">
         <article class="card rise" id="card-android" style="--tone:#91f5b6">
           <h3><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>Android<span class="tag">Твій пристрій</span></h3>
-          <a class="btn primary" id="apk" href="https://github.com/Andriy440/LifeQuest/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="apk-text">Завантажити</span></a>
-          <a class="btn ghost lite" id="apk-lite" href="https://github.com/Andriy440/LifeQuest/releases/latest"><svg aria-hidden="true"><use href="#i-feather"/></svg><span id="apk-lite-text">Завантажити Lite</span></a>
+          <a class="btn primary" id="apk" href="./downloads/LifeQuest-3.0.4.apk"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="apk-text">Завантажити</span></a>
+          <a class="btn ghost lite" id="apk-lite" href="./downloads/LifeQuest-Lite-3.0.4.apk"><svg aria-hidden="true"><use href="#i-feather"/></svg><span id="apk-lite-text">Завантажити Lite</span></a>
           <ol class="steps"><li>Відкрий завантажений файл.</li><li>Дозволь встановлення, якщо телефон запитає.</li><li>Далі оновлення приходять просто в застосунок.</li></ol>
         </article>
         <article class="card rise" id="card-ios" style="--tone:#8fb0ff">
@@ -833,7 +839,7 @@
         <article class="card rise" id="card-desktop" style="--tone:#ffd23f">
           <h3><span class="ico"><svg aria-hidden="true"><use href="#i-laptop"/></svg></span>Комп’ютер<span class="tag">Твій пристрій</span></h3>
           <a class="btn primary" href="./app/"><svg aria-hidden="true"><use href="#i-laptop"/></svg>Відкрити веб-версію</a>
-          <a class="btn ghost lite" href="./lite/"><svg aria-hidden="true"><use href="#i-feather"/></svg>Легка версія — Lite</a>
+          <a class="btn ghost lite" href="./lite/"><svg aria-hidden="true"><use href="#i-feather"/></svg>Відкрити Lite у браузері</a>
           <p class="meta">У браузері, без встановлення</p>
           <ol class="steps"><li>Відкрий веб-версію — і все готово.</li><li>Хочеш окреме вікно? Натисни «Встановити» в адресному рядку Chrome чи Edge.</li></ol>
           <div class="qr">
@@ -868,7 +874,7 @@
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img src="icon-192.png" alt="" width="34" height="34">LifeQuest</a>
-    <span id="version">LifeQuest 3.0.2 · Команда Error404 · ВР-12 · 2026</span>
+    <span id="version">LifeQuest 3.0.4 · Команда Error404 · ВР-12 · 2026</span>
     <nav aria-label="Посилання"><a href="./app/">Веб-версія</a><a href="./lite/">LifeQuest Lite</a><a href="https://github.com/Andriy440/LifeQuest/releases">Усі версії</a><a href="https://github.com/Andriy440/LifeQuest">GitHub</a></nav>
   </div>
 </footer>
@@ -906,7 +912,7 @@
   if (device === 'desktop') {
     $('get-small').href = './app/';
     $('get-small').textContent = 'Відкрити LifeQuest';
-  } else $('cta').append(badgeWeb);
+  } else $('cta').append(badgeWeb, $('get-web-lite'));
 
   // Away from the phone a badge opens a sheet: a code to scan and the steps; on an iPhone, the steps to put it on the home screen.
   const sheet = $('phone-sheet');
@@ -963,11 +969,17 @@
   $('sheet-close').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', event => { if (event.target === sheet) sheet.close(); });
 
-  // The newest release from GitHub: links to its APKs, their sizes as GitHub lists them (3,02 МБ, 904 КБ), and the version.
+  // Prefer a newer stable Android release when available. The bundled APKs also work on their own.
   const size = bytes => bytes >= 1048576 ? (bytes / 1048576).toFixed(2).replace('.', ',') + ' МБ' : Math.round(bytes / 1024) + ' КБ';
   fetch('https://api.github.com/repos/Andriy440/LifeQuest/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status))))
     .then(release => {
+      const bundled = $('site-version').textContent.split('.').map(Number);
+      const tag = /^v?(\d+\.\d+\.\d+)$/i.exec(release.tag_name || '');
+      if (!tag) return;
+      const published = tag[1].split('.').map(Number);
+      const difference = published.findIndex((part, index) => part !== bundled[index]);
+      if (difference < 0 || published[difference] < bundled[difference]) return;
       const apks = (release.assets || []).filter(asset => /\.apk$/i.test(asset.name));
       const full = apks.find(asset => !/lite/i.test(asset.name));
       const lite = apks.find(asset => /lite/i.test(asset.name));
@@ -981,10 +993,8 @@
         $('apk-lite-text').textContent = 'Завантажити Lite · ' + size(lite.size);
         liteAndroid.href = lite.browser_download_url;
       }
-      $('release-line').textContent = 'Версія ' + release.tag_name + ' · безкоштовно, без реклами, без реєстрації.';
-      $('version').textContent = 'LifeQuest ' + release.tag_name + ' · Команда Error404 · ВР-12 · 2026';
     })
-    .catch(() => { /* the buttons keep pointing at the releases page */ });
+    .catch(() => { /* keep the bundled APK links */ });
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WORLDS = [
