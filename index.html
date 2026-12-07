@@ -337,9 +337,16 @@
   .style-note { color: var(--muted); font-size: 14px; }
   @media (max-width: 1060px) and (min-width: 901px) { .style-pick { grid-template-columns: 1fr; } .swatches { grid-row: auto; grid-template-columns: repeat(4, 14px); } .swatches i { width: 14px; height: 14px; } .style-pick span.desc { display: none; } }
   @media (max-width: 900px) { .styles { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 30px 24px; } }
+  /* One column: the picks become two rows that scroll sideways right under the phone, so the chosen style is always in sight. */
+  @media (max-width: 900px) {
+    .style-list { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: minmax(220px, calc((100% - 20px) / 3.3));
+      margin-inline: -24px; padding: 4px 24px 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 24px; scrollbar-width: none; }
+    .style-list::-webkit-scrollbar { display: none; }
+    .style-pick { scroll-snap-align: start; }
+  }
   @media (max-width: 560px) {
     .styles { margin-left: -8px; margin-right: -8px; padding: 22px 14px; border-radius: 28px; }
-    .style-list { gap: 8px; }
+    .style-list { gap: 8px; grid-auto-columns: calc((100% - 8px) / 2.3); margin-inline: -14px; padding-inline: 14px; scroll-padding-inline: 14px; }
     .style-pick { grid-template-columns: 1fr; gap: 8px; padding: 12px; border-radius: 16px; }
     .swatches { grid-row: auto; justify-self: start; grid-template-columns: repeat(4, 14px); padding: 5px; border-radius: 10px; }
     .swatches i { width: 14px; height: 14px; border-radius: 4px; }
@@ -567,7 +574,7 @@
 
     <div class="stats rise">
       <div><b>6</b><span>світів зі своїм стилем</span></div>
-      <div><b>8</b><span>готових стилів для Класики</span></div>
+      <div><b>21</b><span>готовий стиль для Класики</span></div>
       <div><b>7</b><span>музичних станцій</span></div>
       <div><b>3</b><span>мови інтерфейсу</span></div>
     </div>
@@ -605,6 +612,18 @@
           <button type="button" class="chip-btn" data-web-style="syntveiv" style="--tone:#ff6fe0" aria-pressed="false">Синтвейв</button>
           <button type="button" class="chip-btn" data-web-style="sakura" style="--tone:#ff8fb0" aria-pressed="false">Сакура</button>
           <button type="button" class="chip-btn" data-web-style="okean" style="--tone:#3fd0e0" aria-pressed="false">Океан</button>
+          <button type="button" class="chip-btn" data-web-style="dyuny" style="--tone:#e0905f" aria-pressed="false">Дюни</button>
+          <button type="button" class="chip-btn" data-web-style="svitliachky" style="--tone:#c8e86a" aria-pressed="false">Світлячки</button>
+          <button type="button" class="chip-btn" data-web-style="osin" style="--tone:#e08a4a" aria-pressed="false">Осінь</button>
+          <button type="button" class="chip-btn" data-web-style="nuar" style="--tone:#ff5a5a" aria-pressed="false">Нуар</button>
+          <button type="button" class="chip-btn" data-web-style="lymonad" style="--tone:#9bd36a" aria-pressed="false">Лимонад</button>
+          <button type="button" class="chip-btn" data-web-style="ametyst" style="--tone:#b48cff" aria-pressed="false">Аметист</button>
+          <button type="button" class="chip-btn" data-web-style="zefir" style="--tone:#b79cff" aria-pressed="false">Зефір</button>
+          <button type="button" class="chip-btn" data-web-style="indyho" style="--tone:#ff8a3d" aria-pressed="false">Індиго</button>
+          <button type="button" class="chip-btn" data-web-style="kobalt" style="--tone:#5b8cff" aria-pressed="false">Кобальт</button>
+          <button type="button" class="chip-btn" data-web-style="kyslota" style="--tone:#c6ff3d" aria-pressed="false">Кислота</button>
+          <button type="button" class="chip-btn" data-web-style="beton" style="--tone:#ff7a45" aria-pressed="false">Бетон</button>
+          <button type="button" class="chip-btn" data-web-style="mid" style="--tone:#e0915a" aria-pressed="false">Мідь</button>
         </div>
       </div>
       <div class="web-points">
@@ -621,7 +640,7 @@
 
     <section class="block" id="styles">
       <div class="head rise">
-        <p class="kicker">9 стилів · і від спільноти</p>
+        <p class="kicker">21 стиль · і від спільноти</p>
         <h2>Стилі для Класики</h2>
         <p>Готовий вигляд в один дотик: кольори, шрифти, скляні картки й намальований фон. Обери стиль, завантаж його й відкрий у LifeQuest — на телефоні чи в браузері.</p>
       </div>
@@ -641,6 +660,18 @@
             <button type="button" class="style-pick" data-style="syntveiv" style="--tone:#ff6fe0" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#120822"></i><i style="background:#ff4fd8"></i><i style="background:#5ee7ff"></i><i style="background:#f7e9ff"></i></span><strong>Синтвейв</strong><span class="desc">Смугасте сонце над неоновою сіткою, друкарський шрифт.</span></button>
             <button type="button" class="style-pick" data-style="sakura" style="--tone:#ff8fb0" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#fff4f7"></i><i style="background:#e0567f"></i><i style="background:#6c7cd6"></i><i style="background:#3a2430"></i></span><strong>Сакура</strong><span class="desc">Квітуча гілка й пелюстки, тонкі книжкові заголовки.</span></button>
             <button type="button" class="style-pick" data-style="okean" style="--tone:#3fd0e0" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#03182a"></i><i style="background:#3fd0e0"></i><i style="background:#ffd27a"></i><i style="background:#e3f4ff"></i></span><strong>Океан</strong><span class="desc">Глибина, промені світла й бульбашки, бірюзові кнопки.</span></button>
+            <button type="button" class="style-pick" data-style="dyuny" style="--tone:#e0905f" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#fbf3e6"></i><i style="background:#c8693f"></i><i style="background:#2a9d8f"></i><i style="background:#3b2a20"></i></span><strong>Дюни</strong><span class="desc">Полуденні дюни, теракота й бірюза.</span></button>
+            <button type="button" class="style-pick" data-style="svitliachky" style="--tone:#c8e86a" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#0c1a14"></i><i style="background:#3f8a3a"></i><i style="background:#d7ef7a"></i><i style="background:#eef5e2"></i></span><strong>Світлячки</strong><span class="desc">Нічний ліс і світлячки.</span></button>
+            <button type="button" class="style-pick" data-style="osin" style="--tone:#e08a4a" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#faf3e7"></i><i style="background:#c4532b"></i><i style="background:#d8962a"></i><i style="background:#3a2418"></i></span><strong>Осінь</strong><span class="desc">Кленове листя на теплому папері.</span></button>
+            <button type="button" class="style-pick" data-style="nuar" style="--tone:#ff5a5a" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#0e0e0f"></i><i style="background:#b8202b"></i><i style="background:#9a9a9a"></i><i style="background:#f0f0f0"></i></span><strong>Нуар</strong><span class="desc">Дощ на склі й червоний неон.</span></button>
+            <button type="button" class="style-pick" data-style="lymonad" style="--tone:#9bd36a" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#fffbe8"></i><i style="background:#2f9e5f"></i><i style="background:#f2a900"></i><i style="background:#2f3a24"></i></span><strong>Лимонад</strong><span class="desc">Цитрусові скибки, м’ята й бульбашки.</span></button>
+            <button type="button" class="style-pick" data-style="ametyst" style="--tone:#b48cff" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#140b28"></i><i style="background:#7a45d1"></i><i style="background:#5ef2c2"></i><i style="background:#f1eaff"></i></span><strong>Аметист</strong><span class="desc">Фіолетові кристали й м’ятні іскри.</span></button>
+            <button type="button" class="style-pick" data-style="zefir" style="--tone:#b79cff" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#fbf7ff"></i><i style="background:#7a4fd8"></i><i style="background:#f0b8a6"></i><i style="background:#2e2446"></i></span><strong>Зефір</strong><span class="desc">Бузок, персик і м’ята.</span></button>
+            <button type="button" class="style-pick" data-style="indyho" style="--tone:#ff8a3d" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#0e1440"></i><i style="background:#d9581b"></i><i style="background:#9db4ff"></i><i style="background:#eef0ff"></i></span><strong>Індиго</strong><span class="desc">Шібори й помаранчеве сонце.</span></button>
+            <button type="button" class="style-pick" data-style="kobalt" style="--tone:#5b8cff" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#f6f8fd"></i><i style="background:#1f4fd1"></i><i style="background:#e0b030"></i><i style="background:#14213d"></i></span><strong>Кобальт</strong><span class="desc">Синьо-біла кахляна плитка.</span></button>
+            <button type="button" class="style-pick" data-style="kyslota" style="--tone:#c6ff3d" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#0a0a0d"></i><i style="background:#b8f02a"></i><i style="background:#ff2e88"></i><i style="background:#f2f2ee"></i></span><strong>Кислота</strong><span class="desc">Лайм і маджента на чорному.</span></button>
+            <button type="button" class="style-pick" data-style="beton" style="--tone:#ff7a45" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#ebe9e4"></i><i style="background:#1c1c1c"></i><i style="background:#ff5b1f"></i><i style="background:#2f5bea"></i></span><strong>Бетон</strong><span class="desc">Бетон, помаранч і чорне.</span></button>
+            <button type="button" class="style-pick" data-style="mid" style="--tone:#e0915a" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#0b2328"></i><i style="background:#b8642e"></i><i style="background:#7fd8c8"></i><i style="background:#f4ece2"></i></span><strong>Мідь</strong><span class="desc">Мідне ар-деко на темній бірюзі.</span></button>
           </div>
           <div class="style-get">
             <div class="style-get-row">
@@ -997,6 +1028,18 @@
     syntveiv: { name: 'Синтвейв', tone: '#ff4fd8' },
     sakura: { name: 'Сакура', tone: '#e0567f' },
     okean: { name: 'Океан', tone: '#3fd0e0' },
+    dyuny: { name: 'Дюни', tone: '#e0905f' },
+    svitliachky: { name: 'Світлячки', tone: '#c8e86a' },
+    osin: { name: 'Осінь', tone: '#e08a4a' },
+    nuar: { name: 'Нуар', tone: '#ff5a5a' },
+    lymonad: { name: 'Лимонад', tone: '#9bd36a' },
+    ametyst: { name: 'Аметист', tone: '#b48cff' },
+    zefir: { name: 'Зефір', tone: '#b79cff' },
+    indyho: { name: 'Індиго', tone: '#ff8a3d' },
+    kobalt: { name: 'Кобальт', tone: '#5b8cff' },
+    kyslota: { name: 'Кислота', tone: '#c6ff3d' },
+    beton: { name: 'Бетон', tone: '#ff7a45' },
+    mid: { name: 'Мідь', tone: '#e0915a' },
   };
   const stylePicks = [...document.querySelectorAll('.style-pick')];
   const ambient = [...document.querySelectorAll('.ambient img')];
