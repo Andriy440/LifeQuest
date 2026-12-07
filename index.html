@@ -596,6 +596,7 @@
         <div class="web-styles" role="group" aria-label="Стиль у вікні">
           <span>Приміряй стиль:</span>
           <button type="button" class="chip-btn" data-web-style="" style="--tone:#8fb0ff" aria-pressed="false">Класика</button>
+          <button type="button" class="chip-btn" data-web-style="klasychnyi-kostium" style="--tone:#d4af6a" aria-pressed="false">Класичний костюм</button>
           <button type="button" class="chip-btn" data-web-style="pershyi-snih" style="--tone:#7fb2f0" aria-pressed="false">Перший сніг</button>
           <button type="button" class="chip-btn" data-web-style="zymova-nich" style="--tone:#9cc2ff" aria-pressed="true">Зимова ніч</button>
           <button type="button" class="chip-btn" data-web-style="svitanok" style="--tone:#ff9a7f" aria-pressed="false">Світанок</button>
@@ -620,7 +621,7 @@
 
     <section class="block" id="styles">
       <div class="head rise">
-        <p class="kicker">8 стилів · і від спільноти</p>
+        <p class="kicker">9 стилів · і від спільноти</p>
         <h2>Стилі для Класики</h2>
         <p>Готовий вигляд в один дотик: кольори, шрифти, скляні картки й намальований фон. Обери стиль, завантаж його й відкрий у LifeQuest — на телефоні чи в браузері.</p>
       </div>
@@ -631,6 +632,7 @@
         </div>
         <div class="style-side">
           <div class="style-list" role="group" aria-label="Готові стилі">
+            <button type="button" class="style-pick" data-style="klasychnyi-kostium" style="--tone:#d4af6a" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#141823"></i><i style="background:#8e1f2f"></i><i style="background:#d4af6a"></i><i style="background:#f2ecdc"></i></span><strong>Класичний костюм</strong><span class="desc">Діловий шик 80-х: нічне місто, бордові кнопки й золото.</span></button>
             <button type="button" class="style-pick" data-style="pershyi-snih" style="--tone:#7fb2f0" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#eef4fb"></i><i style="background:#3b7bd4"></i><i style="background:#d2553f"></i><i style="background:#1d2b3d"></i></span><strong>Перший сніг</strong><span class="desc">Засніжені гори, ялини й хатинка з теплим вікном.</span></button>
             <button type="button" class="style-pick" data-style="zymova-nich" style="--tone:#9cc2ff" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#0b1222"></i><i style="background:#9cc2ff"></i><i style="background:#ffcf7a"></i><i style="background:#e6eefb"></i></span><strong>Зимова ніч</strong><span class="desc">Місяць над засніженими горами й теплі вікна хатинки.</span></button>
             <button type="button" class="style-pick" data-style="svitanok" style="--tone:#ff9a7f" aria-pressed="false"><span class="swatches" aria-hidden="true"><i style="background:#fff3ec"></i><i style="background:#e0674d"></i><i style="background:#8a5cd6"></i><i style="background:#3d2b2b"></i></span><strong>Світанок</strong><span class="desc">Теплий ранок: корал і лаванда, книжкові заголовки.</span></button>
@@ -986,6 +988,7 @@
 
   // Ready classic styles: pick one to see it on the phone and get its file.
   const STYLES = {
+    'klasychnyi-kostium': { name: 'Класичний костюм', tone: '#d4af6a' },
     'pershyi-snih': { name: 'Перший сніг', tone: '#3b7bd4' },
     'zymova-nich': { name: 'Зимова ніч', tone: '#9cc2ff' },
     svitanok: { name: 'Світанок', tone: '#e0674d' },
