@@ -3,8 +3,9 @@
  * updates arrive at once) and from this cache when there is not. Registered only on https (GitHub Pages) and
  * localhost, never inside the Android app.
  */
-const CACHE = 'lifequest-web';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+const PREFIX = 'lifequest:' + self.registration.scope + ':';
+const CACHE = PREFIX + '03882e65750fa144';
+const FILES = ['./', './index.html', './manifest.webmanifest', './version.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
@@ -12,21 +13,21 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+    .then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key))))
     .then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
   event.respondWith(fetch(request)
     .then(response => {
       if (response.ok) {
         const copy = response.clone();
-        caches.open(CACHE).then(cache => cache.put(request, copy));
+        event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)));
       }
       return response;
     })
-    .catch(() => caches.match(request, { ignoreSearch: true })
-      .then(hit => hit || (request.mode === 'navigate' ? caches.match('./index.html') : undefined))));
+    .catch(() => caches.match(request, { cacheName: CACHE, ignoreSearch: true })
+      .then(hit => hit || (request.mode === 'navigate' ? caches.match('./index.html', { cacheName: CACHE }) : undefined))));
 });
