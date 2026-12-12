@@ -3,8 +3,10 @@
  * updates arrive at once) and from this cache when there is not. Registered only on https (GitHub Pages) and
  * localhost, never inside the Android app.
  */
+// 3.0.5: the full app (app/) and Lite (lite/) share the site: each keeps its own cache, named by its place and its
+// build (build.mjs writes the build in), and clears only its own old ones.
 const PREFIX = 'lifequest:' + self.registration.scope + ':';
-const CACHE = PREFIX + 'ff024a254b5f1c36';
+const CACHE = PREFIX + '578f5832d94aaecf';
 const FILES = ['./', './index.html', './manifest.webmanifest', './version.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
