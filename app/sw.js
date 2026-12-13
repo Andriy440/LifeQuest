@@ -6,7 +6,7 @@
 // 3.0.5: the full app (app/) and Lite (lite/) share the site: each keeps its own cache, named by its place and its
 // build (build.mjs writes the build in), and clears only its own old ones.
 const PREFIX = 'lifequest:' + self.registration.scope + ':';
-const CACHE = PREFIX + '1da3c5b1151db64d';
+const CACHE = PREFIX + '5dad87f78cdbb209';
 const FILES = ['./', './index.html', './manifest.webmanifest', './version.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
